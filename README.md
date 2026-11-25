@@ -1,12 +1,14 @@
 ## Studiju informācija
+
 **Rīgas Tehniskā universitāte (RTU)**
+
 **Struktūrvienība:** 33000 Datorzinātnes, informācijas tehnoloģijas un enerģētikas fakultāte
+
 **Studiju programma:** Telemātika un transporta elektroniskās sistēmas
+
 **Studiju nozare:** Telemātika un transporta elektroniskās sistēmas
 
-2. kursa studenta
-Aleksandrs Romanovs
-stud. apl. Nr. 211RIC162
+2. kursa studenta Aleksandrs Romanovs stud. apl. Nr. 211RIC162
 
 Maģistra darba tēma: Atvērtas transportlīdzekļu automātiskās atpazīšanas un klasifikācijas sistēmas prototipa izstrāde robežkontroles un muitas kontroles nodrošināšanai
 

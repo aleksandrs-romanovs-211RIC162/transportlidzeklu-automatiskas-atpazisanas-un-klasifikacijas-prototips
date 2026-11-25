@@ -1,4 +1,4 @@
-##Studiju informācija
+## Studiju informācija
 Rīgas Tehniskā universitāte (RTU)
 Struktūrvienība: 33000 Datorzinātnes, informācijas tehnoloģijas un enerģētikas fakultāte
 Studiju programma: Telemātika un transporta elektroniskās sistēmas

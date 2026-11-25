@@ -1,8 +1,8 @@
 ## Studiju informācija
-Rīgas Tehniskā universitāte (RTU)
-Struktūrvienība: 33000 Datorzinātnes, informācijas tehnoloģijas un enerģētikas fakultāte
-Studiju programma: Telemātika un transporta elektroniskās sistēmas
-Studiju nozare: Telemātika un transporta elektroniskās sistēmas
+**Rīgas Tehniskā universitāte (RTU)**
+**Struktūrvienība:** 33000 Datorzinātnes, informācijas tehnoloģijas un enerģētikas fakultāte
+**Studiju programma:** Telemātika un transporta elektroniskās sistēmas
+**Studiju nozare:** Telemātika un transporta elektroniskās sistēmas
 
 2. kursa studenta
 Aleksandrs Romanovs

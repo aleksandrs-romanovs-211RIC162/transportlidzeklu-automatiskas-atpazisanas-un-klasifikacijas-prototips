@@ -1,4 +1,8 @@
-Maģistra studiju programma: Telemātika un transporta elektroniskās sistēmas
+##Studiju informācija
+Rīgas Tehniskā universitāte (RTU)
+Struktūrvienība: 33000 Datorzinātnes, informācijas tehnoloģijas un enerģētikas fakultāte
+Studiju programma: Telemātika un transporta elektroniskās sistēmas
+Studiju nozare: Telemātika un transporta elektroniskās sistēmas
 
 2. kursa studenta
 Aleksandrs Romanovs
@@ -8,8 +12,6 @@ Maģistra darba tēma: Atvērtas transportlīdzekļu automātiskās atpazīšana
 
 Transportlīdzekļu automātiskās atpazīšanas un klasifikācijas sistēmas prototips
 
-Rīgas Tehniskā universitāte (RTU)
-Studiju virziens: Transporta elektronika un telemātika
 Programmēšanas valoda: Python
 
 Maģistra darba praktiskās daļas ietvaros izstrādāts programmatūras prototips transportlīdzekļu automātiskai noteikšanai, klasifikācijai un reģistrācijas numura zīmju teksta atpazīšanai digitālos attēlos.
@@ -63,9 +65,4 @@ Projekta galvenā programma ir main.py.
 Pārējos Python moduļos ir realizēta transportlīdzekļu un numura zīmju atpazīšana, attēlu diagnostika, semantiskā analīze, rezultātu apstrāde un eksperimentālā novērtēšana.
 Eksperimentā izmantoto Python bibliotēku versijas norādītas failā environment_final.txt.
 Pilnai programmas izpildei nepieciešami atbilstošie modeļi, ievades attēli un Excel datu fails. Atkārtota izpilde var pārrakstīt saglabātos rezultātus, tādēļ pārbaudes ieteicams veikt atsevišķā darba kopijā.
-
-
-## Piezīme
-Prototips ir izstrādāts pētniecības un eksperimentālās pārbaudes vajadzībām. Tas nav paredzēts kā gatava produkcijas sistēma izmantošanai robežkontroles vai muitas kontroles infrastruktūrā.
-Trešo pušu modeļiem, bibliotēkām un attēliem var būt atšķirīgi izmantošanas un izplatīšanas nosacījumi.
  

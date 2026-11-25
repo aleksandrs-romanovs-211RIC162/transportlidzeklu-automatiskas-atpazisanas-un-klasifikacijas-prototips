@@ -1,0 +1,131 @@
+{
+    "sample_id": "030",
+    "image_file": "data/final_test/030.jpg",
+    "status": "plate_not_found",
+    "reason": "no_plate_detection",
+    "vehicle": {
+        "vehicle_id": "vehicle_1",
+        "vehicle_type": "truck",
+        "confidence": 0.5250691771507263,
+        "bbox": [
+            438,
+            190,
+            1579,
+            881
+        ],
+        "area_ratio": 0.3765191021967526,
+        "primary_score": 0.1976985751719791,
+        "detected_vehicle_count": 1
+    },
+    "plate": null,
+    "ocr": null,
+    "plate_result": null,
+    "timing": {
+        "input_time": 0.020179000000098313,
+        "vehicle_detection_time": 0.09026970000013534,
+        "plate_detection_time": 0.12669800000003306,
+        "ocr_time": null,
+        "normalization_validation_time": null,
+        "plate_crop_save_time": null,
+        "total_processing_time": 0.23782290000053763
+    },
+    "diagnostics": {
+        "status": "partial",
+        "reason": "plate_bbox_missing",
+        "vehicle": {
+            "type": "truck",
+            "confidence": 0.5250691771507263,
+            "detected_count": 1,
+            "view_estimate": "front",
+            "area_percent": null,
+            "size_level": "n/a",
+            "box": null,
+            "box_text": "n/a"
+        },
+        "plate": {
+            "text": "",
+            "detection_confidence": null,
+            "ocr_mean_confidence": null,
+            "validation_status": "",
+            "position": "n/a",
+            "area_percent": null,
+            "size_level": "n/a",
+            "tilt_degrees": null,
+            "tilt_line_count": 0,
+            "quality_score": null,
+            "quality_level": "n/a",
+            "readability_level": "n/a",
+            "visibility_estimate": "n/a",
+            "view_estimate": "n/a",
+            "box": null,
+            "box_text": "n/a"
+        },
+        "scene": {
+            "weather_estimate": "clear",
+            "lighting_estimate": "day"
+        },
+        "image_quality": {
+            "brightness": 121.7760558739255,
+            "brightness_level": "normal",
+            "contrast": 41.03145764133439,
+            "contrast_level": "low",
+            "image_sharpness_score": 520.5171961052206,
+            "image_sharpness_level": "high",
+            "plate_sharpness_score": null,
+            "plate_sharpness_level": "n/a"
+        },
+        "diagnostic_reliability": {
+            "score": 0.0,
+            "level": "low"
+        },
+        "diagnostic_rules": {
+            "version": "development_v1"
+        }
+    },
+    "semantic": {
+        "status": "partial",
+        "reason": "plate_crop_missing",
+        "weather": {
+            "label": "clear",
+            "score": 9.91362639979343e-07,
+            "all_scores": {
+                "clear": 9.91362639979343e-07,
+                "rain": 2.8717460054394905e-07,
+                "snow": 7.443200900070224e-08,
+                "fog": 2.050763612260198e-07,
+                "overcast": 1.1918943698674411e-07
+            }
+        },
+        "lighting": {
+            "label": "day",
+            "score": 4.66875917481957e-07,
+            "all_scores": {
+                "day": 4.66875917481957e-07,
+                "dusk": 2.3317529240785007e-08,
+                "night": 1.20104772349805e-07
+            }
+        },
+        "vehicle_view": {
+            "label": "front",
+            "score": 0.003562089055776596,
+            "all_scores": {
+                "front": 0.003562089055776596,
+                "rear": 4.969505607732572e-05,
+                "front_side": 0.003359912196174264,
+                "rear_side": 6.76126146572642e-05,
+                "side": 0.0005227619549259543
+            }
+        },
+        "plate_view": null,
+        "plate_visibility": null,
+        "semantic_time": 1.6447328000003836
+    },
+    "extended_timing": {
+        "core_pipeline_time": 0.23782290000053763,
+        "diagnostics_time": 0.039416199999323,
+        "semantic_time": 1.6447328000003836,
+        "visualization_time": 0.029587500000161526,
+        "extended_processing_time": 1.9523185999996713
+    },
+    "visualization_file": "D:\\Magistra darba - Projekts\\Transportlīdzekļu automātiskās atpazīšanas un klasifikācijas sistēmas prototips\\results\\final_test\\visualizations\\030_final.jpg"
+}

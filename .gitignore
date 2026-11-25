@@ -1,0 +1,22 @@
+
+# Python environment
+.venv/
+__pycache__/
+*.pyc
+
+# Pilot test data
+data/pilot_test/
+experiment/dataset_manifest_pilot.xlsx
+experiment/ground_truth_final_pilot.xlsx
+experiment/input_data_final_pilot.xlsx
+
+# Temporary files
+*.tmp
+
+# Backup archives
+*.rar
+*.zip
+*.7z
+
+# Legacy model files not used by the final prototype
+/models/license_plate_reader/

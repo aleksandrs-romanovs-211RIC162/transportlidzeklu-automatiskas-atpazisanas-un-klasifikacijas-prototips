@@ -1,0 +1,257 @@
+{
+    "sample_id": "014",
+    "image_file": "data/final_test/014.jpg",
+    "status": "success",
+    "reason": "",
+    "vehicle": {
+        "vehicle_id": "vehicle_1",
+        "vehicle_type": "car",
+        "confidence": 0.9306281805038452,
+        "bbox": [
+            376,
+            386,
+            1068,
+            801
+        ],
+        "area_ratio": 0.1846579218106996,
+        "primary_score": 0.17184786579031266,
+        "detected_vehicle_count": 8
+    },
+    "plate": {
+        "label": "License Plate",
+        "confidence": 0.9122631549835205,
+        "bbox_vehicle": [
+            126,
+            172,
+            273,
+            217
+        ],
+        "plate_id": "plate_1",
+        "bbox_global": [
+            502,
+            558,
+            649,
+            603
+        ],
+        "candidate_count": 3,
+        "candidates": [
+            {
+                "label": "License Plate",
+                "confidence": 0.9122631549835205,
+                "bbox_vehicle": [
+                    126,
+                    172,
+                    273,
+                    217
+                ],
+                "plate_id": "plate_1"
+            },
+            {
+                "label": "License Plate",
+                "confidence": 0.826494038105011,
+                "bbox_vehicle": [
+                    7,
+                    28,
+                    59,
+                    42
+                ],
+                "plate_id": "plate_2"
+            },
+            {
+                "label": "License Plate",
+                "confidence": 0.8027756214141846,
+                "bbox_vehicle": [
+                    571,
+                    35,
+                    634,
+                    51
+                ],
+                "plate_id": "plate_3"
+            }
+        ],
+        "raw_crop_file": "D:\\Magistra darba - Projekts\\Transportlīdzekļu automātiskās atpazīšanas un klasifikācijas sistēmas prototips\\results\\final_test\\plates\\014_plate_raw.png"
+    },
+    "ocr": {
+        "raw_text": "MAZDA6",
+        "mean_character_confidence": 0.9999825954437256,
+        "minimum_character_confidence": 0.9999687671661377,
+        "characters": [
+            {
+                "position": 1,
+                "character": "M",
+                "confidence": 0.9999890327453613
+            },
+            {
+                "position": 2,
+                "character": "A",
+                "confidence": 0.9999803304672241
+            },
+            {
+                "position": 3,
+                "character": "Z",
+                "confidence": 0.9999915361404419
+            },
+            {
+                "position": 4,
+                "character": "D",
+                "confidence": 0.9999849796295166
+            },
+            {
+                "position": 5,
+                "character": "A",
+                "confidence": 0.9999687671661377
+            },
+            {
+                "position": 6,
+                "character": "6",
+                "confidence": 0.9999809265136719
+            }
+        ],
+        "region": "Lithuania",
+        "region_confidence": 0.8387219309806824,
+        "ocr_time": 0.0753461000003881
+    },
+    "plate_result": {
+        "uppercase_text": "MAZDA6",
+        "compact_text": "MAZDA6",
+        "normalized_plate": "MAZDA-6",
+        "is_valid": false,
+        "validation_status": "invalid",
+        "format_type": "unsupported",
+        "validation_reason": "does_not_match_supported_latvian_general_pattern"
+    },
+    "timing": {
+        "input_time": 0.007302900000468071,
+        "vehicle_detection_time": 0.05740779999996448,
+        "plate_detection_time": 0.11074559999997291,
+        "ocr_time": 0.0753461000003881,
+        "normalization_validation_time": 1.8700000509852543e-05,
+        "plate_crop_save_time": 0.000770100000409002,
+        "total_processing_time": 0.25183819999983825
+    },
+    "diagnostics": {
+        "status": "success",
+        "reason": "",
+        "vehicle": {
+            "type": "car",
+            "confidence": 0.9306281805038452,
+            "detected_count": 8,
+            "view_estimate": "rear",
+            "area_percent": 18.465792181069958,
+            "size_level": "small",
+            "box": {
+                "x": 376,
+                "y": 386,
+                "width": 692,
+                "height": 415
+            },
+            "box_text": "x=376, y=386, w=692, h=415"
+        },
+        "plate": {
+            "text": "MAZDA-6",
+            "detection_confidence": 0.9122631549835205,
+            "ocr_mean_confidence": 0.9999825954437256,
+            "validation_status": "invalid",
+            "position": "middle_left",
+            "area_percent": 0.4253472222222222,
+            "size_level": "medium",
+            "tilt_degrees": 1.0913151509335317,
+            "tilt_line_count": 22,
+            "quality_score": 0.765346365747335,
+            "quality_level": "high",
+            "readability_level": "good",
+            "visibility_estimate": "clear",
+            "view_estimate": "moderate_angle",
+            "box": {
+                "x": 502,
+                "y": 558,
+                "width": 147,
+                "height": 45
+            },
+            "box_text": "x=502, y=558, w=147, h=45"
+        },
+        "scene": {
+            "weather_estimate": "clear",
+            "lighting_estimate": "day"
+        },
+        "image_quality": {
+            "brightness": 136.50331275720166,
+            "brightness_level": "high",
+            "contrast": 84.29126267323484,
+            "contrast_level": "high",
+            "image_sharpness_score": 465.9063848834756,
+            "image_sharpness_level": "high",
+            "plate_sharpness_score": 1777.1971707261891,
+            "plate_sharpness_level": "high"
+        },
+        "diagnostic_reliability": {
+            "score": 0.7311289703006509,
+            "level": "medium"
+        },
+        "diagnostic_rules": {
+            "version": "development_v1"
+        }
+    },
+    "semantic": {
+        "status": "success",
+        "reason": "",
+        "weather": {
+            "label": "clear",
+            "score": 8.31640889487062e-08,
+            "all_scores": {
+                "clear": 8.31640889487062e-08,
+                "rain": 3.144852200875903e-08,
+                "snow": 8.635771542309101e-10,
+                "fog": 2.8115514361104488e-09,
+                "overcast": 5.617468801233372e-08
+            }
+        },
+        "lighting": {
+            "label": "day",
+            "score": 1.5948532450238417e-07,
+            "all_scores": {
+                "day": 1.5948532450238417e-07,
+                "dusk": 1.701868157510944e-08,
+                "night": 1.4280033155955607e-08
+            }
+        },
+        "vehicle_view": {
+            "label": "rear",
+            "score": 0.19317056238651276,
+            "all_scores": {
+                "front": 0.0011279553873464465,
+                "rear": 0.19317056238651276,
+                "front_side": 8.617312414571643e-05,
+                "rear_side": 0.019881432875990868,
+                "side": 0.0015167335513979197
+            }
+        },
+        "plate_view": {
+            "label": "moderate_angle",
+            "score": 0.6292890310287476,
+            "all_scores": {
+                "frontal": 0.6290097832679749,
+                "moderate_angle": 0.6292890310287476,
+                "strong_angle": 0.09348248690366745
+            }
+        },
+        "plate_visibility": {
+            "label": "clear",
+            "score": 0.9362673163414001,
+            "all_scores": {
+                "clear": 0.9362673163414001,
+                "partial": 0.767528772354126,
+                "difficult": 0.3442632257938385
+            }
+        },
+        "semantic_time": 2.108325600000171
+    },
+    "extended_timing": {
+        "core_pipeline_time": 0.25183819999983825,
+        "diagnostics_time": 0.05461439999999129,
+        "semantic_time": 2.108325600000171,
+        "visualization_time": 0.01926299999922776,
+        "extended_processing_time": 2.4343220999999176
+    },
+    "visualization_file": "D:\\Magistra darba - Projekts\\Transportlīdzekļu automātiskās atpazīšanas un klasifikācijas sistēmas prototips\\results\\final_test\\visualizations\\014_final.jpg"
+}

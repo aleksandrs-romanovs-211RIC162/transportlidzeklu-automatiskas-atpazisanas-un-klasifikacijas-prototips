@@ -1,0 +1,175 @@
+TRANSPORTLĪDZEKĻU AUTOMĀTISKĀS ATPAZĪŠANAS UN KLASIFIKĀCIJAS PROTOTIPS
+========================================================================
+Ievades fails: D:\Magistra darba - Projekts\Transportlīdzekļu automātiskās atpazīšanas un klasifikācijas sistēmas prototips\experiment\input_data_final_test.xlsx
+Ierakstu skaits: 120
+
+MODEĻI
+Transportlīdzekļu modelis: yolo26n.pt
+Numura zīmju modelis: yolo-v9-s-608-license-plate-end2end
+Numura zīmju slieksnis: 0.25
+OCR modelis: cct-s-v2-global-model
+OCR ierīce: cpu
+Semantiskais modelis: google/siglip-base-patch16-224
+Semantiskā ierīce: cpu
+
+PROGRAMMATŪRAS VERSIJAS
+OpenCV: 5.0.0
+Ultralytics: 8.4.171
+open-image-models: 0.6.0
+fast-plate-ocr: 1.1.0
+onnxruntime: 1.30.0
+Transformers: 5.18.0
+PyTorch: 2.14.1+cpu
+
+MODEĻU INICIALIZĀCIJA
+Transportlīdzekļu modelis: 0.076 s
+Numura zīmju modelis: 0.174 s
+OCR modelis: 0.084 s
+Semantiskais modelis: 2.211 s
+
+STATUSI
+plate_not_found: 1
+success: 119
+
+Pilnībā veiksmīgi ieraksti: 119/120
+Diagnostikas noteikumu versija: development_v1
+
+APSTRĀDES LAIKS
+Vidējais pamatkonveijera laiks: 0.361 s
+Vidējais attēla diagnostikas laiks: 0.064 s
+Vidējais semantiskās analīzes laiks: 2.743 s
+Vidējais vizualizācijas laiks: 0.027 s
+Vidējais paplašinātās apstrādes laiks pirms JSON saglabāšanas: 3.195 s
+Mediānais paplašinātās apstrādes laiks pirms JSON saglabāšanas: 2.866 s
+Vidējais pilnais ieraksta laiks: 3.204 s
+Mediānais pilnais ieraksta laiks: 2.875 s
+
+REZULTĀTI PA IERAKSTIEM
+001: status=success; vehicle=car; plate=NE-930; reliability=high
+002: status=success; vehicle=car; plate=NN-93; reliability=high
+003: status=success; vehicle=car; plate=KN-500; reliability=high
+004: status=success; vehicle=car; plate=MZ-325; reliability=high
+005: status=success; vehicle=truck; plate=VS-290; reliability=high
+006: status=success; vehicle=truck; plate=LC-220; reliability=high
+007: status=success; vehicle=car; plate=TESLA; reliability=medium
+008: status=success; vehicle=car; plate=OE-220; reliability=high
+009: status=success; vehicle=car; plate=DB-330; reliability=high
+010: status=success; vehicle=car; plate=JS-911; reliability=high
+011: status=success; vehicle=car; plate=KR-530; reliability=high
+012: status=success; vehicle=car; plate=FV-911; reliability=high
+013: status=success; vehicle=car; plate=AJ-90; reliability=high
+014: status=success; vehicle=car; plate=MAZDA-6; reliability=medium
+015: status=success; vehicle=car; plate=ET-940; reliability=high
+016: status=success; vehicle=car; plate=EF-2650; reliability=medium
+017: status=success; vehicle=car; plate=SL; reliability=medium
+018: status=success; vehicle=car; plate=NM-525; reliability=high
+019: status=success; vehicle=car; plate=NV-9982; reliability=high
+020: status=success; vehicle=car; plate=EU-1607; reliability=high
+021: status=success; vehicle=car; plate=EG-2026; reliability=high
+022: status=success; vehicle=car; plate=NI-8044; reliability=high
+023: status=success; vehicle=car; plate=GU-4895; reliability=high
+024: status=success; vehicle=truck; plate=UR; reliability=medium
+025: status=success; vehicle=car; plate=GF-540; reliability=high
+026: status=success; vehicle=truck; plate=EE-1986; reliability=high
+027: status=success; vehicle=car; plate=NA-5240; reliability=high
+028: status=success; vehicle=car; plate=HC-488; reliability=high
+029: status=success; vehicle=car; plate=KH-8389; reliability=high
+030: status=plate_not_found; vehicle=truck; plate=; reliability=low
+031: status=success; vehicle=car; plate=NK-1958; reliability=high
+032: status=success; vehicle=car; plate=JF-2043; reliability=high
+033: status=success; vehicle=car; plate=NF-1163; reliability=high
+034: status=success; vehicle=car; plate=MA-4927; reliability=high
+035: status=success; vehicle=car; plate=OB-9473; reliability=high
+036: status=success; vehicle=truck; plate=JF-535; reliability=high
+037: status=success; vehicle=car; plate=SL-55; reliability=high
+038: status=success; vehicle=car; plate=7AR; reliability=medium
+039: status=success; vehicle=truck; plate=IXIXIX; reliability=medium
+040: status=success; vehicle=car; plate=HA-146; reliability=high
+041: status=success; vehicle=bus; plate=NR-858; reliability=high
+042: status=success; vehicle=truck; plate=LB-8238; reliability=high
+043: status=success; vehicle=bus; plate=NT-7900; reliability=high
+044: status=success; vehicle=bus; plate=KS-562; reliability=high
+045: status=success; vehicle=bus; plate=OI-7003; reliability=high
+046: status=success; vehicle=truck; plate=GP-4900; reliability=high
+047: status=success; vehicle=bus; plate=MU-6757; reliability=high
+048: status=success; vehicle=bus; plate=KF-5758; reliability=high
+049: status=success; vehicle=bus; plate=HN-7281; reliability=high
+050: status=success; vehicle=bus; plate=JZ-6976; reliability=high
+051: status=success; vehicle=bus; plate=TO-415; reliability=high
+052: status=success; vehicle=bus; plate=UA-33; reliability=high
+053: status=success; vehicle=bus; plate=EX-2914; reliability=high
+054: status=success; vehicle=truck; plate=NA-9735; reliability=high
+055: status=success; vehicle=bus; plate=JA-2940; reliability=high
+056: status=success; vehicle=bus; plate=LO-1230; reliability=high
+057: status=success; vehicle=bus; plate=NV-6641; reliability=high
+058: status=success; vehicle=bus; plate=NE-6995; reliability=high
+059: status=success; vehicle=truck; plate=EX-3981; reliability=high
+060: status=success; vehicle=bus; plate=MA-6462; reliability=high
+061: status=success; vehicle=bus; plate=IMPRO; reliability=medium
+062: status=success; vehicle=bus; plate=HD-6399; reliability=high
+063: status=success; vehicle=bus; plate=JP-4559; reliability=high
+064: status=success; vehicle=bus; plate=ND-8165; reliability=high
+065: status=success; vehicle=bus; plate=EN-750; reliability=high
+066: status=success; vehicle=bus; plate=LI-6821; reliability=high
+067: status=success; vehicle=bus; plate=KN-9551; reliability=high
+068: status=success; vehicle=bus; plate=OC-8697; reliability=high
+069: status=success; vehicle=bus; plate=DT-8825; reliability=high
+070: status=success; vehicle=bus; plate=JG-6459; reliability=high
+071: status=success; vehicle=bus; plate=HR-8179; reliability=high
+072: status=success; vehicle=bus; plate=NF-7711; reliability=high
+073: status=success; vehicle=bus; plate=HP-9700; reliability=high
+074: status=success; vehicle=bus; plate=GU-8700; reliability=high
+075: status=success; vehicle=bus; plate=LJ-6283; reliability=high
+076: status=success; vehicle=bus; plate=FF-6300; reliability=high
+077: status=success; vehicle=bus; plate=ES-312; reliability=high
+078: status=success; vehicle=bus; plate=NW-3523; reliability=high
+079: status=success; vehicle=truck; plate=MC-7500; reliability=high
+080: status=success; vehicle=bus; plate=HH-1001; reliability=high
+081: status=success; vehicle=truck; plate=OL-3452; reliability=high
+082: status=success; vehicle=truck; plate=NK-9661; reliability=high
+083: status=success; vehicle=truck; plate=NL-3426; reliability=high
+084: status=success; vehicle=truck; plate=RO-3841; reliability=high
+085: status=success; vehicle=truck; plate=KT-7686; reliability=high
+086: status=success; vehicle=truck; plate=MP-9847; reliability=high
+087: status=success; vehicle=truck; plate=HC-6055; reliability=high
+088: status=success; vehicle=truck; plate=NE-6490; reliability=high
+089: status=success; vehicle=truck; plate=XJ-45; reliability=high
+090: status=success; vehicle=truck; plate=MK-2441; reliability=medium
+091: status=success; vehicle=truck; plate=HK-9231; reliability=medium
+092: status=success; vehicle=truck; plate=CT-6; reliability=high
+093: status=success; vehicle=bus; plate=EH-460; reliability=high
+094: status=success; vehicle=truck; plate=NM-6400; reliability=high
+095: status=success; vehicle=truck; plate=KZ-4004; reliability=medium
+096: status=success; vehicle=truck; plate=KN-9417; reliability=high
+097: status=success; vehicle=truck; plate=NB-9922; reliability=medium
+098: status=success; vehicle=bus; plate=JJ-9575; reliability=high
+099: status=success; vehicle=bus; plate=OE-5373; reliability=high
+100: status=success; vehicle=truck; plate=OL-6991; reliability=high
+101: status=success; vehicle=truck; plate=GVS; reliability=medium
+102: status=success; vehicle=truck; plate=NN-506; reliability=high
+103: status=success; vehicle=truck; plate=VB-9587; reliability=medium
+104: status=success; vehicle=truck; plate=FC-255; reliability=high
+105: status=success; vehicle=bus; plate=KL-7000; reliability=high
+106: status=success; vehicle=truck; plate=LL-3869; reliability=medium
+107: status=success; vehicle=truck; plate=KS-2332; reliability=high
+108: status=success; vehicle=bus; plate=FI-82; reliability=high
+109: status=success; vehicle=truck; plate=HE-3429; reliability=high
+110: status=success; vehicle=truck; plate=EH-8883; reliability=high
+111: status=success; vehicle=truck; plate=OI-7364; reliability=high
+112: status=success; vehicle=truck; plate=OM-8218; reliability=high
+113: status=success; vehicle=truck; plate=JL-9300; reliability=high
+114: status=success; vehicle=truck; plate=NK-2351; reliability=high
+115: status=success; vehicle=truck; plate=MA-6611; reliability=high
+116: status=success; vehicle=truck; plate=NL-6420; reliability=high
+117: status=success; vehicle=truck; plate=MP-5734; reliability=high
+118: status=success; vehicle=truck; plate=WJ-85; reliability=high
+119: status=success; vehicle=truck; plate=ON-3698; reliability=high
+120: status=success; vehicle=truck; plate=OL-4694; reliability=high
+
+PIEZĪMES
+Etalona dati šajā programmā netiek izmantoti.
+Programma apstrādā visus norādītā ievades faila ierakstus.
+RAW OCR teksts tiek saglabāts atsevišķi no normalizētā rezultāta.
+Semantiskie lauki ir modeļa novērtējumi, nevis izmērīta precizitāte.
+Diagnostic reliability ir integrēts diagnostikas rādītājs, nevis pareizības varbūtība.
+development_v1 sliekšņus neatļauts pielāgot pēc neatkarīgās testa kopas rezultātiem.

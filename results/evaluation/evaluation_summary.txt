@@ -1,0 +1,37 @@
+TRANSPORTLĪDZEKĻU ATPAZĪŠANAS UN KLASIFIKĀCIJAS PROTOTIPA NOVĒRTĒJUMS
+========================================================================
+Ground Truth ieraksti: 120
+Trūkstošas prognozes: 0
+Papildu prognozes bez Ground Truth: 0
+
+GALVENIE RĀDĪTĀJI
+Vehicle Accuracy: 103/120 = 85.83%
+Plate Exact Match: 113/120 = 94.17%
+CER: 21/662 = 3.17%
+Vehicle + Plate Exact Match: 97/120 = 80.83%
+
+PAPILDU RĀDĪTĀJI
+Plate candidate atrasts: 119/120 = 99.17%
+OCR teksts iegūts: 119/120 = 99.17%
+
+VEHICLE ACCURACY PA KLASĒM
+bus: 35/40 = 87.50%
+car: 33/40 = 82.50%
+truck: 35/40 = 87.50%
+
+PIPELINE STATUSI
+plate_not_found: 1
+success: 119
+
+APSTRĀDES LAIKS
+Vidējais total_record_time: 3.204 s
+Mediānais total_record_time: 2.875 s
+
+NOVĒRTĒŠANAS METODIKA
+Prototipa atpazīšanas rezultāti tiek salīdzināti ar atsevišķi saglabātiem etalondatiem (Ground Truth).
+Etalondatu un prognožu ierakstu sasaistīšanai tiek izmantots sample_id.
+Transportlīdzekļa klasifikācijas precizitāte tiek noteikta, salīdzinot prognozēto un etalona klasi.
+Numura zīmju teksti tiek salīdzināti, ignorējot burtu reģistru, atstarpes un defises.
+CER tiek aprēķināts kā kopējais Levenshtein attālums, dalīts ar etalona numuru simbolu kopskaitu.
+Trūkstošās prognozes tiek iekļautas novērtējumā kā neatbilstoši rezultāti.
+Numura zīmes kandidāta noteikšana norāda uz detekcijas esamību, nevis lokalizācijas precizitāti.

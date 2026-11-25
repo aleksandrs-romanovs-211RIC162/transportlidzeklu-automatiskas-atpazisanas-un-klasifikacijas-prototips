@@ -1,0 +1,230 @@
+{
+    "sample_id": "104",
+    "image_file": "data/final_test/104.jpg",
+    "status": "success",
+    "reason": "",
+    "vehicle": {
+        "vehicle_id": "vehicle_1",
+        "vehicle_type": "truck",
+        "confidence": 0.932016909122467,
+        "bbox": [
+            212,
+            346,
+            1251,
+            861
+        ],
+        "area_ratio": 0.34406185699588476,
+        "primary_score": 0.3206714685042408,
+        "detected_vehicle_count": 1
+    },
+    "plate": {
+        "label": "License Plate",
+        "confidence": 0.8316430449485779,
+        "bbox_vehicle": [
+            131,
+            485,
+            199,
+            507
+        ],
+        "plate_id": "plate_1",
+        "bbox_global": [
+            343,
+            831,
+            411,
+            853
+        ],
+        "candidate_count": 1,
+        "candidates": [
+            {
+                "label": "License Plate",
+                "confidence": 0.8316430449485779,
+                "bbox_vehicle": [
+                    131,
+                    485,
+                    199,
+                    507
+                ],
+                "plate_id": "plate_1"
+            }
+        ],
+        "raw_crop_file": "D:\\Magistra darba - Projekts\\Transportlīdzekļu automātiskās atpazīšanas un klasifikācijas sistēmas prototips\\results\\final_test\\plates\\104_plate_raw.png"
+    },
+    "ocr": {
+        "raw_text": "FC255",
+        "mean_character_confidence": 0.9985764145851135,
+        "minimum_character_confidence": 0.9931908249855042,
+        "characters": [
+            {
+                "position": 1,
+                "character": "F",
+                "confidence": 0.999895453453064
+            },
+            {
+                "position": 2,
+                "character": "C",
+                "confidence": 0.9998317956924438
+            },
+            {
+                "position": 3,
+                "character": "2",
+                "confidence": 0.9999934434890747
+            },
+            {
+                "position": 4,
+                "character": "5",
+                "confidence": 0.9931908249855042
+            },
+            {
+                "position": 5,
+                "character": "5",
+                "confidence": 0.999970555305481
+            }
+        ],
+        "region": "Latvia",
+        "region_confidence": 0.9999868869781494,
+        "ocr_time": 0.023630499999853782
+    },
+    "plate_result": {
+        "uppercase_text": "FC255",
+        "compact_text": "FC255",
+        "normalized_plate": "FC-255",
+        "is_valid": true,
+        "validation_status": "valid",
+        "format_type": "lv_general_motor_vehicle_pattern",
+        "validation_reason": "two_letters_and_1_to_4_digits"
+    },
+    "timing": {
+        "input_time": 0.007580000000416476,
+        "vehicle_detection_time": 0.11985490000006394,
+        "plate_detection_time": 0.2005842999997185,
+        "ocr_time": 0.023630499999853782,
+        "normalization_validation_time": 1.5700000403739978e-05,
+        "plate_crop_save_time": 0.00072340000042459,
+        "total_processing_time": 0.35309140000026673
+    },
+    "diagnostics": {
+        "status": "success",
+        "reason": "",
+        "vehicle": {
+            "type": "truck",
+            "confidence": 0.932016909122467,
+            "detected_count": 1,
+            "view_estimate": "front_side",
+            "area_percent": 34.40618569958848,
+            "size_level": "small",
+            "box": {
+                "x": 212,
+                "y": 346,
+                "width": 1039,
+                "height": 515
+            },
+            "box_text": "x=212, y=346, w=1039, h=515"
+        },
+        "plate": {
+            "text": "FC-255",
+            "detection_confidence": 0.8316430449485779,
+            "ocr_mean_confidence": 0.9985764145851135,
+            "validation_status": "valid",
+            "position": "lower_left",
+            "area_percent": 0.09619341563786009,
+            "size_level": "small",
+            "tilt_degrees": -3.3664606634298013,
+            "tilt_line_count": 11,
+            "quality_score": 0.6455975106326731,
+            "quality_level": "medium",
+            "readability_level": "acceptable",
+            "visibility_estimate": "clear",
+            "view_estimate": "moderate_angle",
+            "box": {
+                "x": 343,
+                "y": 831,
+                "width": 68,
+                "height": 22
+            },
+            "box_text": "x=343, y=831, w=68, h=22"
+        },
+        "scene": {
+            "weather_estimate": "clear",
+            "lighting_estimate": "day"
+        },
+        "image_quality": {
+            "brightness": 115.616702031893,
+            "brightness_level": "normal",
+            "contrast": 76.8837337922623,
+            "contrast_level": "high",
+            "image_sharpness_score": 445.1855953563179,
+            "image_sharpness_level": "high",
+            "plate_sharpness_score": 5243.594639180417,
+            "plate_sharpness_level": "high"
+        },
+        "diagnostic_reliability": {
+            "score": 0.8865320084684688,
+            "level": "high"
+        },
+        "diagnostic_rules": {
+            "version": "development_v1"
+        }
+    },
+    "semantic": {
+        "status": "success",
+        "reason": "",
+        "weather": {
+            "label": "clear",
+            "score": 4.836174412048422e-06,
+            "all_scores": {
+                "clear": 4.836174412048422e-06,
+                "rain": 7.673776281080791e-07,
+                "snow": 6.511544938803127e-07,
+                "fog": 4.3024081719522655e-07,
+                "overcast": 1.9132376110064797e-06
+            }
+        },
+        "lighting": {
+            "label": "day",
+            "score": 1.1366340004315134e-05,
+            "all_scores": {
+                "day": 1.1366340004315134e-05,
+                "dusk": 1.7489095682776679e-07,
+                "night": 1.4668621588498354e-06
+            }
+        },
+        "vehicle_view": {
+            "label": "front_side",
+            "score": 0.00044256594264879823,
+            "all_scores": {
+                "front": 0.00019959663040935993,
+                "rear": 1.893448097689543e-05,
+                "front_side": 0.00044256594264879823,
+                "rear_side": 3.0810071621090174e-05,
+                "side": 0.00031021630275063217
+            }
+        },
+        "plate_view": {
+            "label": "moderate_angle",
+            "score": 0.6765612363815308,
+            "all_scores": {
+                "frontal": 0.36293303966522217,
+                "moderate_angle": 0.6765612363815308,
+                "strong_angle": 0.04212246090173721
+            }
+        },
+        "plate_visibility": {
+            "label": "clear",
+            "score": 0.9417320489883423,
+            "all_scores": {
+                "clear": 0.9417320489883423,
+                "partial": 0.7928615808486938,
+                "difficult": 0.10002145171165466
+            }
+        },
+        "semantic_time": 3.28155390000029
+    },
+    "extended_timing": {
+        "core_pipeline_time": 0.35309140000026673,
+        "diagnostics_time": 0.036905599999954575,
+        "semantic_time": 3.28155390000029,
+        "visualization_time": 0.02090539999971952,
+        "extended_processing_time": 3.6930935999998837
+    },
+    "visualization_file": "D:\\Magistra darba - Projekts\\Transportlīdzekļu automātiskās atpazīšanas un klasifikācijas sistēmas prototips\\results\\final_test\\visualizations\\104_final.jpg"
+}

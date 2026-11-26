@@ -31,13 +31,13 @@ Izstrādāt modulāru, uz pieejamiem programmatūras komponentiem balstītu prot
 - apstrādes rezultātu un izpildes laika saglabāšanu.
 
 
-## Izmantotie modeļi
-1. Prototips izstrādāts Python programmēšanas valodā, integrējot šādus risinājumus:
-2. YOLO26n (yolo26n.pt) - transportlīdzekļu noteikšanai un klasifikācijai.
-3. yolo-v9-s-608-license-plate-end2end - reģistrācijas numura zīmju noteikšanai.
-4. FastPlateOCR (cct-s-v2-global-model) - reģistrācijas numuru teksta atpazīšanai (OCR teksta iegūšana).
-5. SigLIP (google/siglip-base-patch16-224) - attēlu semantiskajai analīzei (laikapstākļu, apgaismojuma un skata raksturlielumu novērtēšana).
-6. OpenCV, NumPy - attēlu analīze (ģeometrijas un attēla kvalitātes rādītāji).
+## Izmantoto modeļu avoti un programmatūras komponenti
+1. [Ultralytics YOLO26n](https://docs.ultralytics.com/models/yolo26/) - transportlīdzekļu noteikšanai un klasifikācijai.
+2. [yolo-v9-s-608-license-plate-end2end](https://github.com/ankandrew/open-image-models#plate-detection) - reģistrācijas numura zīmju noteikšanai.
+3. [FastPlateOCR (cct-s-v2-global-model)](https://ankandrew.github.io/fast-plate-ocr/latest/inference/model_zoo/) - reģistrācijas numuru teksta atpazīšanai (OCR teksta iegūšana).
+4. [SigLIP (google/siglip-base-patch16-224)](https://huggingface.co/google/siglip-base-patch16-224) - attēlu semantiskajai analīzei (laikapstākļu, apgaismojuma un skata raksturlielumu novērtēšana).
+5. [OpenCV](https://github.com/opencv/opencv) - attēlu analīze (ģeometrijas un attēla kvalitātes rādītāji).
+6. [NumPy](https://numpy.org/) — skaitlisko datu apstrādei.
 
 
 ## Programmas moduļi

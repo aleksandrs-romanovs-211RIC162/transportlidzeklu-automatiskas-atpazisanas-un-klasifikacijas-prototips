@@ -154,7 +154,6 @@ def save_json_result(result):
     output_file = JSON_DIR / f'{result["sample_id"]}_result.json'
     temp_file = output_file.with_suffix(".json.tmp")
 
-    # Vispirms rakstām pagaidu failu un pārbaudām, vai JSON var nolasīt.
     with temp_file.open("w", encoding="utf-8") as file:
         json.dump(result, file, ensure_ascii=False, indent=4)
 

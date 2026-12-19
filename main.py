@@ -29,7 +29,6 @@ from semantic_analysis import (
 )
 
 
-# Projekta ceļi un rezultātu faili
 PROJECT_DIR = Path(__file__).resolve().parent
 INPUT_FILE = PROJECT_DIR / "experiment" / "input_data_final_test.xlsx"
 
@@ -43,7 +42,6 @@ CSV_FILE = LOGS_DIR / "final_test_results.csv"
 SUMMARY_FILE = LOGS_DIR / "final_test_summary.txt"
 
 
-# Kolonnas, kas tiek saglabātas kopējā CSV failā
 CSV_FIELDS = [
     "sample_id",
     "image_file",
@@ -100,9 +98,7 @@ CSV_FIELDS = [
     "visualization_file",
 ]
 
-
 def prepare_directories():
-    """Izveido mapes, kurās tiks saglabāti apstrādes rezultāti."""
     directories = [
         RESULTS_DIR,
         PLATES_DIR,
@@ -114,9 +110,7 @@ def prepare_directories():
     for directory in directories:
         directory.mkdir(parents=True, exist_ok=True)
 
-
 def empty_image_diagnostics():
-    """Atgriež tukšu diagnostikas rezultātu, ja attēls nav pieejams."""
     return {
         "status": "not_available",
         "reason": "image_not_available",
@@ -134,9 +128,7 @@ def empty_image_diagnostics():
         "diagnostics_time": 0.0,
     }
 
-
 def empty_semantic_result():
-    """Atgriež tukšu semantisko rezultātu, ja attēls nav pieejams."""
     return {
         "status": "not_available",
         "reason": "image_not_available",
@@ -148,9 +140,7 @@ def empty_semantic_result():
         "semantic_time": 0.0,
     }
 
-
 def save_json_result(result):
-    """Saglabā viena attēla pilno rezultātu JSON failā."""
     output_file = JSON_DIR / f'{result["sample_id"]}_result.json'
     temp_file = output_file.with_suffix(".json.tmp")
 
@@ -163,14 +153,11 @@ def save_json_result(result):
     temp_file.replace(output_file)
     return str(output_file)
 
-
 def get_label(semantic_result, field_name):
     field = semantic_result.get(field_name) or {}
     return field.get("label", "")
 
-
 def flatten_result(result):
-    """Pārvērš pilno rezultātu vienā rindā CSV failam."""
     vehicle = result.get("vehicle") or {}
     plate = result.get("plate") or {}
     ocr = result.get("ocr") or {}
@@ -242,9 +229,7 @@ def flatten_result(result):
         "visualization_file": result.get("visualization_file", ""),
     }
 
-
 def save_csv(results):
-    """Saglabā visu attēlu rezultātus vienā CSV failā."""
     with CSV_FILE.open("w", newline="", encoding="utf-8-sig") as file:
         writer = csv.DictWriter(file, fieldnames=CSV_FIELDS)
         writer.writeheader()
@@ -252,9 +237,7 @@ def save_csv(results):
         for result in results:
             writer.writerow(flatten_result(result))
 
-
 def numeric_times(results, field_name):
-    """Atlasa korektas skaitliskās laika vērtības kopsavilkumam."""
     values = []
 
     for result in results:
@@ -266,9 +249,7 @@ def numeric_times(results, field_name):
 
     return values
 
-
 def build_summary(results, initialization):
-    """Izveido teksta kopsavilkumu par visu apstrādes izpildi."""
     total = len(results)
     status_counts = Counter(result["status"] for result in results)
     successful = [result for result in results if result["status"] == "success"]
@@ -390,9 +371,7 @@ def build_summary(results, initialization):
 
     return "\n".join(lines)
 
-
 def print_record_result(result):
-    """Izvada galveno informāciju par vienu apstrādāto attēlu."""
     vehicle = result.get("vehicle") or {}
     plate_result = result.get("plate_result") or {}
     diagnostics = result.get("diagnostics") or {}
@@ -429,9 +408,7 @@ def print_record_result(result):
     )
     print(f'Pilnais ieraksta laiks: {result.get("total_record_time", 0.0):.3f} s')
 
-
 def main():
-    """Palaiž pilnu attēlu apstrādes secību."""
     prepare_directories()
 
     if not INPUT_FILE.exists():
@@ -448,7 +425,6 @@ def main():
     print("Etalona dati: NETIEK IZMANTOTI")
     print()
 
-    # Modeļi tiek inicializēti vienu reizi pirms visu attēlu apstrādes.
     print("Pamatmodeļu inicializācija...")
     vehicle_model, plate_detector, ocr_recognizer, core_initialization = initialize_core_models()
 
@@ -462,7 +438,6 @@ def main():
 
     results = []
 
-    # Katrs ieraksts tiek apstrādāts secīgi un rezultāts tiek saglabāts atsevišķi.
     for index, record in enumerate(records, start=1):
         print()
         print("-" * 72)
@@ -481,7 +456,6 @@ def main():
 
         core_pipeline_time = core_result["timing"]["total_processing_time"]
 
-        # Ja attēls nav pieejams, diagnostikas moduļiem tiek izmantots tukšs rezultāts.
         if image is None:
             image_diagnostics = empty_image_diagnostics()
             semantic_result = empty_semantic_result()
@@ -549,7 +523,6 @@ def main():
         results.append(result)
         print_record_result(result)
 
-    # Pēc visu attēlu apstrādes tiek saglabāts kopējais CSV un kopsavilkums.
     save_csv(results)
     summary = build_summary(results, initialization)
     SUMMARY_FILE.write_text(summary, encoding="utf-8")
@@ -563,7 +536,6 @@ def main():
     print(f"CSV: {CSV_FILE}")
     print(f"Kopsavilkums: {SUMMARY_FILE}")
     print(f"Rezultāti: {RESULTS_DIR}")
-
 
 if __name__ == "__main__":
     main()

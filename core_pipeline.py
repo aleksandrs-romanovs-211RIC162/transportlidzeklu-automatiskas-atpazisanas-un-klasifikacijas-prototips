@@ -9,8 +9,6 @@ from open_image_models import create_detector
 from openpyxl import load_workbook
 from ultralytics import YOLO
 
-
-# Projekta ceļi un modeļu iestatījumi
 PROJECT_DIR = Path(__file__).resolve().parent
 
 VEHICLE_MODEL = "yolo26n.pt"
@@ -22,10 +20,7 @@ PLATE_CONFIDENCE = 0.25
 OCR_MODEL = "cct-s-v2-global-model"
 OCR_DEVICE = "cpu"
 
-
-# Ievades datu nolasīšana un pārbaude
 def read_input_records(file_path):
-    """Nolasa attēlu sarakstu no ievades Excel faila."""
     workbook = load_workbook(file_path, read_only=True, data_only=True)
     sheet = workbook.active
     headers = [cell.value for cell in sheet[1]]
@@ -58,9 +53,7 @@ def read_input_records(file_path):
     workbook.close()
     return records
 
-
 def new_core_result(sample_id, image_file):
-    """Izveido sākotnējo rezultāta struktūru vienam attēlam."""
     return {
         "sample_id": sample_id,
         "image_file": image_file,
@@ -81,9 +74,7 @@ def new_core_result(sample_id, image_file):
         },
     }
 
-
 def load_image(image_file):
-    """Pārbauda attēla ceļu un nolasa attēlu ar OpenCV."""
     start = perf_counter()
 
     if not str(image_file).strip():
@@ -103,9 +94,7 @@ def load_image(image_file):
 
     return image, "success", "", perf_counter() - start
 
-
 def clip_bbox(bbox, width, height):
-    """Ierobežo koordinātas attēla robežās."""
     if bbox is None or len(bbox) != 4:
         return None
 
@@ -123,7 +112,6 @@ def clip_bbox(bbox, width, height):
 
 
 def crop_by_bbox(image, bbox):
-    """Izgriež attēla daļu pēc dotajām koordinātām."""
     height, width = image.shape[:2]
     clipped = clip_bbox(bbox, width, height)
 
@@ -133,10 +121,7 @@ def crop_by_bbox(image, bbox):
     x1, y1, x2, y2 = clipped
     return image[y1:y2, x1:x2].copy(), clipped
 
-
-# Transportlīdzekļu un numura zīmju noteikšana
 def detect_vehicles(model, image):
-    """Atrod transportlīdzekļus un sagatavo to parametrus."""
     start = perf_counter()
 
     image_height, image_width = image.shape[:2]
@@ -173,9 +158,7 @@ def detect_vehicles(model, image):
 
     return vehicles, perf_counter() - start
 
-
 def select_primary_vehicle(vehicles):
-    """Izvēlas galveno transportlīdzekli pēc modeļa ticamības un laukuma attiecības."""
     if not vehicles:
         return None
 
@@ -183,7 +166,6 @@ def select_primary_vehicle(vehicles):
 
 
 def detect_plates(detector, vehicle_crop):
-    """Meklē numura zīmes izvēlētā transportlīdzekļa izgriezumā."""
     start = perf_counter()
     plates = []
 
@@ -212,16 +194,12 @@ def detect_plates(detector, vehicle_crop):
 
 
 def plate_bbox_to_global(vehicle_bbox, plate_bbox):
-    """Pārveido numura koordinātas uz pilnā attēla koordinātām."""
     vehicle_x1, vehicle_y1, _, _ = vehicle_bbox
     plate_x1, plate_y1, plate_x2, plate_y2 = plate_bbox
 
     return [vehicle_x1 + plate_x1, vehicle_y1 + plate_y1, vehicle_x1 + plate_x2, vehicle_y1 + plate_y2]
 
-
-# OCR, teksta normalizācija un formāta pārbaude
 def recognize_plate(recognizer, plate_file):
-    """Veic OCR un saglabā arī atsevišķu simbolu ticamības vērtības."""
     start = perf_counter()
 
     prediction = recognizer.run_one(str(plate_file), return_confidence=True)
@@ -255,9 +233,7 @@ def recognize_plate(recognizer, plate_file):
         "ocr_time": ocr_time,
     }
 
-
 def normalize_plate_text(raw_text):
-    """Normalizē OCR tekstu, neveicot neskaidru simbolu labošanu."""
     uppercase_text = str(raw_text or "").strip().upper()
     compact_text = re.sub(r"[\s-]+", "", uppercase_text)
     normalized_plate = compact_text
@@ -273,9 +249,7 @@ def normalize_plate_text(raw_text):
         "normalized_plate": normalized_plate,
     }
 
-
 def validate_latvian_plate(compact_text):
-    """Pārbauda, vai rezultāts atbilst prototipā atbalstītajiem formātiem."""
     if not compact_text:
         return {"is_valid": False, "status": "invalid", "format_type": "", "reason": "empty_ocr_text"}
 
@@ -312,7 +286,6 @@ def validate_latvian_plate(compact_text):
 
 
 def initialize_core_models():
-    """Inicializē transportlīdzekļu, numura zīmju un OCR modeļus."""
     start = perf_counter()
 
     vehicle_model_file = Path(VEHICLE_MODEL)
@@ -338,8 +311,6 @@ def initialize_core_models():
 
     return (vehicle_model, plate_detector, ocr_recognizer, initialization)
 
-
-# Galvenā apstrādes secība vienam ierakstam
 def process_core_record(
     record,
     vehicle_model,
@@ -347,7 +318,7 @@ def process_core_record(
     ocr_recognizer,
     plates_dir,
 ):
-    """Izpilda galveno atpazīšanas secību vienam attēlam."""
+    
     start = perf_counter()
 
     sample_id = record["sample_id"]
@@ -365,7 +336,6 @@ def process_core_record(
             result["reason"] = input_reason
             return result, image
 
-        # 1. Transportlīdzekļa atrašana un galvenā objekta izvēle
         vehicles, vehicle_time = detect_vehicles(vehicle_model, image)
         result["timing"]["vehicle_detection_time"] = vehicle_time
 
@@ -387,7 +357,6 @@ def process_core_record(
 
         result["vehicle"]["bbox"] = vehicle_bbox
 
-        # 2. Reģistrācijas numura zīmes noteikšana izvēlētā transportlīdzekļa attēla apgabalā
         plate_candidates, plate_time = detect_plates(plate_detector, vehicle_crop)
         result["timing"]["plate_detection_time"] = plate_time
 
@@ -412,7 +381,6 @@ def process_core_record(
 
         result["plate"] = selected_plate
 
-        # 3. Reģistrācijas numura zīmes attēla apgabala saglabāšana PNG formātā bez papildu priekšapstrādes
         plate_file = plates_dir / f"{sample_id}_plate_raw.png"
         save_start = perf_counter()
 
@@ -425,7 +393,6 @@ def process_core_record(
         result["timing"]["plate_crop_save_time"] = perf_counter() - save_start
         result["plate"]["raw_crop_file"] = str(plate_file)
 
-        # 4. Reģistrācijas numura teksta atpazīšana no saglabātā attēla, izmantojot OCR modeli
         try:
             ocr_result = recognize_plate(ocr_recognizer, plate_file)
         except Exception as error:
@@ -436,7 +403,6 @@ def process_core_record(
         result["ocr"] = ocr_result
         result["timing"]["ocr_time"] = ocr_result["ocr_time"]
 
-        # 5. OCR rezultāta normalizācija un atbilstības pārbaude atbalstītajiem reģistrācijas numuru formātiem
         normalization_start = perf_counter()
 
         normalized = normalize_plate_text(ocr_result["raw_text"])

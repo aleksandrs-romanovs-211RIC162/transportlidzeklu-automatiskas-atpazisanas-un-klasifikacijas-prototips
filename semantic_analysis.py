@@ -59,9 +59,10 @@ def initialize_semantic_model():
     model.to(SEMANTIC_DEVICE)
     model.eval()
 
-    return (model, processor, perf_counter() - start
+    return model, processor, perf_counter() - start
 
-def classify_zero_shot(image, labels, model, processor,):
+
+def classify_zero_shot(image, labels, model, processor):
     keys = list(labels.keys())
 
     texts = [f"This is a photo of {labels[key]}." for key in keys]
@@ -80,9 +81,9 @@ def classify_zero_shot(image, labels, model, processor,):
 
     probabilities = torch.sigmoid(output.logits_per_image)[0].cpu().tolist()
 
-    scores = {key: float(score)for key, score in zip(keys, probabilities)}
+    scores = {key: float(score) for key, score in zip(keys, probabilities)}
 
-    best_label = max(scores, key=scores.get,)
+    best_label = max(scores, key=scores.get)
 
     return {
         "label": best_label,
@@ -90,7 +91,8 @@ def classify_zero_shot(image, labels, model, processor,):
         "all_scores": scores,
     }
 
-def analyze_semantics(image, core_result, model, processor,):
+
+def analyze_semantics(image, core_result, model, processor):
     start = perf_counter()
 
     result = {
@@ -122,9 +124,9 @@ def analyze_semantics(image, core_result, model, processor,):
         vehicle = core_result.get("vehicle") or {}
         plate = core_result.get("plate") or {}
 
-        vehicle_crop, _ = crop_by_bbox(image, vehicle.get("bbox"),)
+        vehicle_crop, _ = crop_by_bbox(image, vehicle.get("bbox"))
 
-        plate_crop, _ = crop_by_bbox(image, plate.get("bbox_global"),)
+        plate_crop, _ = crop_by_bbox(image, plate.get("bbox_global"))
 
         if vehicle_crop is None:
             result["status"] = "partial"

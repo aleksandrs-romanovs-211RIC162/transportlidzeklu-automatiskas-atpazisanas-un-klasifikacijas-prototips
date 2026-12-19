@@ -7,14 +7,11 @@ import re
 
 from openpyxl import load_workbook
 
-
 PROJECT_DIR = Path(__file__).resolve().parent
 DEFAULT_GROUND_TRUTH = PROJECT_DIR / 'experiment' / 'ground_truth_final_test.xlsx'
 DEFAULT_PREDICTIONS = PROJECT_DIR / 'logs' / 'final_test_results.csv'
 DEFAULT_OUTPUT_DIR = PROJECT_DIR / 'results' / 'evaluation'
 
-
-# Ierakstu identifikatoru un numura zīmju teksta normalizācija pirms salīdzināšanas
 def normalize_sample_id(value):
     return str(value).strip().zfill(3)
 
@@ -83,7 +80,6 @@ def read_predictions(file_path):
         raise ValueError('Prognožu CSV failā nav datu ierakstu.')
     return records
 
-# Levenshtein attālums CER aprēķinam
 def edit_distance(reference, prediction):
     previous = list(range(len(prediction) + 1))
     for row_index, ref_char in enumerate(reference, start=1):
@@ -110,7 +106,6 @@ def parse_float(value):
     except (TypeError, ValueError):
         return None
 
-# Etalondatu un prototipa prognožu salīdzināšana pēc sample_id
 def evaluate(ground_truth, predictions):
     gt_ids = set(ground_truth)
     prediction_ids = set(predictions)
@@ -152,13 +147,11 @@ def evaluate(ground_truth, predictions):
         })
     return (rows, missing_predictions, extra_predictions)
 
-
 def percent(part, total):
     if total == 0:
         return 0.0
     return 100.0 * part / total
 
-# Klasifikācijas, numura teksta sakritības, CER un apstrādes laika rādītāju apkopošana
 def build_summary(rows, missing_predictions, extra_predictions):
     total = len(rows)
     vehicle_correct = sum((row['vehicle_correct'] for row in rows))
@@ -233,7 +226,6 @@ def build_summary(rows, missing_predictions, extra_predictions):
         ])
     return '\n'.join(lines)
 
-# Detalizēto rezultātu saglabāšana CSV failā
 def save_details(rows, output_file):
     fieldnames = [
         'sample_id',
@@ -268,7 +260,6 @@ def parse_arguments():
     parser.add_argument('--output', type=Path, default=DEFAULT_OUTPUT_DIR)
     return parser.parse_args()
 
-# Eksperimenta rezultātu novērtēšana, izmantojot saglabātās prognozes un etalondatus
 def main():
     args = parse_arguments()
     if not args.ground_truth.exists():

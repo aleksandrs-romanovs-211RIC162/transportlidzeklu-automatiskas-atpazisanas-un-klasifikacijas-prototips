@@ -1,9 +1,10 @@
+import math
 from statistics import median
 from time import perf_counter
-import math
 
 import cv2
 import numpy as np
+
 
 def clip_bbox(bbox, width, height):
     if bbox is None or len(bbox) != 4:
@@ -21,6 +22,7 @@ def clip_bbox(bbox, width, height):
 
     return [x1, y1, x2, y2]
 
+
 def crop_by_bbox(image, bbox):
     height, width = image.shape[:2]
     clipped = clip_bbox(bbox, width, height)
@@ -30,6 +32,7 @@ def crop_by_bbox(image, bbox):
 
     x1, y1, x2, y2 = clipped
     return image[y1:y2, x1:x2].copy(), clipped
+
 
 def bbox_xywh(bbox):
     if bbox is None:
@@ -44,16 +47,16 @@ def bbox_xywh(bbox):
         "height": y2 - y1,
     }
 
+
 def calculate_quality_metrics(image):
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 
     return {
         "brightness": float(np.mean(gray)),
         "contrast": float(np.std(gray)),
-        "blur_score": float(
-            cv2.Laplacian(gray, cv2.CV_64F).var()
-        ),
+        "blur_score": float(cv2.Laplacian(gray, cv2.CV_64F).var()),
     }
+
 
 def normalize_line_angle(angle):
     while angle <= -90:
@@ -84,10 +87,7 @@ def estimate_plate_tilt(plate_crop):
     blurred = cv2.GaussianBlur(gray, (3, 3), 0)
     edges = cv2.Canny(blurred, 50, 150)
 
-    min_line_length = max(
-        20,
-        int(gray.shape[1] * 0.25),
-    )
+    min_line_length = max(20, int(gray.shape[1] * 0.25))
 
     lines = cv2.HoughLinesP(
         edges,
@@ -122,11 +122,9 @@ def estimate_plate_tilt(plate_crop):
     if not horizontal_angles:
         return None, 0
 
-    return (
-        float(median(horizontal_angles)),
-        len(horizontal_angles),
-    )
+    return float(median(horizontal_angles)), len(horizontal_angles)
 
+            
 def bbox_size(bbox):
     x1, y1, x2, y2 = bbox
 
@@ -134,6 +132,7 @@ def bbox_size(bbox):
     height = y2 - y1
 
     return width, height, width * height
+
 
 def calculate_geometry(image, vehicle_bbox, plate_bbox):
     image_height, image_width = image.shape[:2]
@@ -150,18 +149,11 @@ def calculate_geometry(image, vehicle_bbox, plate_bbox):
         "vehicle_area_ratio": vehicle_area / image_area,
         "plate_width_px": plate_width,
         "plate_height_px": plate_height,
-        "plate_aspect_ratio": (
-            plate_width / plate_height
-            if plate_height > 0
-            else None
-        ),
+        "plate_aspect_ratio": plate_width / plate_height if plate_height > 0 else None,
         "plate_area_ratio_image": plate_area / image_area,
-        "plate_area_ratio_vehicle": (
-            plate_area / vehicle_area
-            if vehicle_area > 0
-            else None
-        ),
+        "plate_area_ratio_vehicle": plate_area / vehicle_area if vehicle_area > 0 else None,
     }
+
 
 def calculate_plate_position(vehicle_bbox, plate_bbox):
     vx1, vy1, vx2, vy2 = vehicle_bbox
@@ -188,6 +180,7 @@ def calculate_plate_position(vehicle_bbox, plate_bbox):
         vertical = "middle"
 
     return f"{vertical}_{horizontal}"
+
 
 def analyze_image(image, core_result):
     start = perf_counter()
@@ -230,16 +223,8 @@ def analyze_image(image, core_result):
 
         image_height, image_width = image.shape[:2]
 
-        vehicle_bbox = clip_bbox(
-            vehicle_bbox,
-            image_width,
-            image_height,
-        )
-        plate_bbox = clip_bbox(
-            plate_bbox,
-            image_width,
-            image_height,
-        )
+        vehicle_bbox = clip_bbox(vehicle_bbox, image_width, image_height)
+        plate_bbox = clip_bbox(plate_bbox, image_width, image_height)
 
         if vehicle_bbox is None:
             result["status"] = "error"
@@ -251,19 +236,12 @@ def analyze_image(image, core_result):
             result["reason"] = "invalid_plate_bbox"
             return result
 
-        result["geometry"] = calculate_geometry(
-            image,
-            vehicle_bbox,
-            plate_bbox,
-        )
+        result["geometry"] = calculate_geometry(image, vehicle_bbox, plate_bbox)
 
         result["vehicle_box"] = bbox_xywh(vehicle_bbox)
         result["plate_box"] = bbox_xywh(plate_bbox)
 
-        result["plate_position"] = calculate_plate_position(
-            vehicle_bbox,
-            plate_bbox,
-        )
+        result["plate_position"] = calculate_plate_position(vehicle_bbox, plate_bbox)
 
         plate_crop, _ = crop_by_bbox(image, plate_bbox)
 
@@ -272,13 +250,9 @@ def analyze_image(image, core_result):
             result["reason"] = "invalid_plate_crop"
             return result
 
-        result["plate_quality"] = calculate_quality_metrics(
-            plate_crop
-        )
+        result["plate_quality"] = calculate_quality_metrics(plate_crop)
 
-        tilt_degrees, line_count = estimate_plate_tilt(
-            plate_crop
-        )
+        tilt_degrees, line_count = estimate_plate_tilt(plate_crop)
 
         result["plate_tilt"]["degrees"] = tilt_degrees
         result["plate_tilt"]["line_count"] = line_count

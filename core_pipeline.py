@@ -9,6 +9,7 @@ from open_image_models import create_detector
 from openpyxl import load_workbook
 from ultralytics import YOLO
 
+
 PROJECT_DIR = Path(__file__).resolve().parent
 
 VEHICLE_MODEL = "yolo26n.pt"
@@ -19,6 +20,7 @@ PLATE_CONFIDENCE = 0.25
 
 OCR_MODEL = "cct-s-v2-global-model"
 OCR_DEVICE = "cpu"
+
 
 def read_input_records(file_path):
     workbook = load_workbook(file_path, read_only=True, data_only=True)
@@ -53,6 +55,7 @@ def read_input_records(file_path):
     workbook.close()
     return records
 
+
 def new_core_result(sample_id, image_file):
     return {
         "sample_id": sample_id,
@@ -74,6 +77,7 @@ def new_core_result(sample_id, image_file):
         },
     }
 
+
 def load_image(image_file):
     start = perf_counter()
 
@@ -93,6 +97,7 @@ def load_image(image_file):
         return (None, "invalid_image", "image_cannot_be_read", perf_counter() - start)
 
     return image, "success", "", perf_counter() - start
+
 
 def clip_bbox(bbox, width, height):
     if bbox is None or len(bbox) != 4:
@@ -121,6 +126,7 @@ def crop_by_bbox(image, bbox):
     x1, y1, x2, y2 = clipped
     return image[y1:y2, x1:x2].copy(), clipped
 
+
 def detect_vehicles(model, image):
     start = perf_counter()
 
@@ -145,18 +151,17 @@ def detect_vehicles(model, image):
             bbox_area = (x2 - x1) * (y2 - y1)
             area_ratio = bbox_area / image_area
 
-            vehicles.append(
-                {
-                    "vehicle_id": f"vehicle_{len(vehicles) + 1}",
-                    "vehicle_type": model_result.names[class_id],
-                    "confidence": confidence,
-                    "bbox": bbox,
-                    "area_ratio": area_ratio,
-                    "primary_score": confidence * area_ratio,
-                }
-            )
+            vehicles.append({
+                "vehicle_id": f"vehicle_{len(vehicles) + 1}",
+                "vehicle_type": model_result.names[class_id],
+                "confidence": confidence,
+                "bbox": bbox,
+                "area_ratio": area_ratio,
+                "primary_score": confidence * area_ratio,
+            })
 
     return vehicles, perf_counter() - start
+
 
 def select_primary_vehicle(vehicles):
     if not vehicles:
@@ -172,18 +177,11 @@ def detect_plates(detector, vehicle_crop):
     for detection in detector.predict(vehicle_crop):
         bbox = detection.bounding_box
 
-        plates.append(
-            {
-                "label": detection.label,
-                "confidence": float(detection.confidence),
-                "bbox_vehicle": [
-                    int(bbox.x1),
-                    int(bbox.y1),
-                    int(bbox.x2),
-                    int(bbox.y2),
-                ],
-            }
-        )
+        plates.append({
+            "label": detection.label,
+            "confidence": float(detection.confidence),
+            "bbox_vehicle": [int(bbox.x1), int(bbox.y1), int(bbox.x2), int(bbox.y2)],
+        })
 
     plates.sort(key=lambda item: item["confidence"], reverse=True)
 
@@ -198,6 +196,7 @@ def plate_bbox_to_global(vehicle_bbox, plate_bbox):
     plate_x1, plate_y1, plate_x2, plate_y2 = plate_bbox
 
     return [vehicle_x1 + plate_x1, vehicle_y1 + plate_y1, vehicle_x1 + plate_x2, vehicle_y1 + plate_y2]
+
 
 def recognize_plate(recognizer, plate_file):
     start = perf_counter()
@@ -233,6 +232,7 @@ def recognize_plate(recognizer, plate_file):
         "ocr_time": ocr_time,
     }
 
+
 def normalize_plate_text(raw_text):
     uppercase_text = str(raw_text or "").strip().upper()
     compact_text = re.sub(r"[\s-]+", "", uppercase_text)
@@ -248,6 +248,7 @@ def normalize_plate_text(raw_text):
         "compact_text": compact_text,
         "normalized_plate": normalized_plate,
     }
+
 
 def validate_latvian_plate(compact_text):
     if not compact_text:
@@ -309,16 +310,10 @@ def initialize_core_models():
 
     initialization = {"vehicle_model": vehicle_time, "plate_model": plate_time, "ocr_model": ocr_time}
 
-    return (vehicle_model, plate_detector, ocr_recognizer, initialization)
+    return vehicle_model, plate_detector, ocr_recognizer, initialization
 
-def process_core_record(
-    record,
-    vehicle_model,
-    plate_detector,
-    ocr_recognizer,
-    plates_dir,
-):
-    
+
+def process_core_record(record, vehicle_model, plate_detector, ocr_recognizer, plates_dir):
     start = perf_counter()
 
     sample_id = record["sample_id"]

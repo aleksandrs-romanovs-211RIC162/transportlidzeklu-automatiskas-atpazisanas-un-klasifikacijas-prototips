@@ -31,10 +31,8 @@ PLATE_BOX_COLOR = (0, 180, 0)
 PLATE_LABEL_COLOR = (0, 135, 0)
 
 
-# Palīgfunkcijas diagnostikas līmeņu noteikšanai
 def limit(value, minimum=0.0, maximum=1.0):
     return max(minimum, min(maximum, value))
-
 
 def level_three(value, low_limit, high_limit):
     if value is None:
@@ -45,7 +43,6 @@ def level_three(value, low_limit, high_limit):
         return 'medium'
     return 'high'
 
-
 def vehicle_size_level(area_percent):
     if area_percent is None:
         return 'n/a'
@@ -54,7 +51,6 @@ def vehicle_size_level(area_percent):
     if area_percent < VEHICLE_SIZE_LARGE:
         return 'medium'
     return 'large'
-
 
 def plate_size_level(area_percent):
     if area_percent is None:
@@ -65,7 +61,6 @@ def plate_size_level(area_percent):
         return 'medium'
     return 'large'
 
-
 def brightness_level(value):
     if value is None:
         return 'n/a'
@@ -74,7 +69,6 @@ def brightness_level(value):
     if value < BRIGHTNESS_HIGH:
         return 'normal'
     return 'high'
-
 
 def contrast_level(value):
     if value is None:
@@ -85,7 +79,6 @@ def contrast_level(value):
         return 'normal'
     return 'high'
 
-
 def plate_quality_level(score):
     if score is None:
         return 'n/a'
@@ -95,7 +88,6 @@ def plate_quality_level(score):
         return 'medium'
     return 'high'
 
-
 def reliability_level(score):
     if score is None:
         return 'n/a'
@@ -104,7 +96,6 @@ def reliability_level(score):
     if score < RELIABILITY_HIGH:
         return 'medium'
     return 'high'
-
 
 def plate_readability_level(quality_score, tilt_degrees):
     quality = plate_quality_level(quality_score)
@@ -125,7 +116,6 @@ def plate_readability_level(quality_score, tilt_degrees):
             return 'difficult'
     return readability
 
-
 def bbox_text(box):
     if not box:
         return 'n/a'
@@ -136,8 +126,6 @@ def bbox_text(box):
         f"h={box.get('height', '-')}"
     )
 
-
-# Numura zīmes kvalitātes un diagnostiskās uzticamības rādītāju aprēķins
 def calculate_plate_quality(image_diagnostics):
     plate_quality = image_diagnostics.get('plate_quality') or {}
     geometry = image_diagnostics.get('geometry') or {}
@@ -150,7 +138,6 @@ def calculate_plate_quality(image_diagnostics):
     contrast_part = limit(contrast / (2 * REFERENCE_PLATE_CONTRAST))
     size_part = limit(area / (2 * REFERENCE_PLATE_AREA))
     return 0.4 * blur_part + 0.3 * contrast_part + 0.3 * size_part
-
 
 def calculate_reliability(core_result, plate_quality_score):
     plate = core_result.get('plate') or {}
@@ -165,7 +152,7 @@ def calculate_reliability(core_result, plate_quality_score):
     validation_score = 1.0 if plate_result.get('validation_status') == 'valid' else 0.0
     if plate_quality_score is None:
         plate_quality_score = 0.0
-    # Diagnostiskais rādītājs nav pareizas atpazīšanas varbūtība.
+
     score = (
         0.25 * plate_confidence
         + 0.35 * ocr_confidence
@@ -180,8 +167,6 @@ def semantic_label(semantic_result, field_name):
     field = semantic_result.get(field_name) or {}
     return field.get('label', 'n/a')
 
-
-# Atpazīšanas rezultāta papildināšana ar attēla un semantiskās diagnostikas datiem
 def build_extended_result(core_result, image_diagnostics, semantic_result):
     vehicle = core_result.get('vehicle') or {}
     plate = core_result.get('plate') or {}
@@ -266,18 +251,14 @@ def build_extended_result(core_result, image_diagnostics, semantic_result):
     final_result['semantic'] = semantic_result
     return final_result
 
-
-# Palīgfunkcijas vizualizācijas teksta sagatavošanai
 def format_value(value, digits=2):
     if value is None:
         return 'n/a'
     return f'{float(value):.{digits}f}'
 
-
 def join_parts(*parts):
     clean_parts = [str(part).strip() for part in parts if str(part).strip()]
     return '; '.join(clean_parts)
-
 
 def text_scale(text, max_width, start=0.58):
     scale = start
@@ -288,7 +269,6 @@ def text_scale(text, max_width, start=0.58):
         scale -= 0.02
     return scale
 
-
 def draw_object_label(image, text, x, y, color):
     scale = text_scale(text, image.shape[1] - 20, 0.58)
     (text_width, text_height), baseline = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, scale, 1)
@@ -297,11 +277,9 @@ def draw_object_label(image, text, x, y, color):
     cv2.rectangle(image, (x, y - text_height - 8), (x + text_width + 10, y + baseline + 3), color, -1)
     cv2.putText(image, text, (x + 5, y - 3), cv2.FONT_HERSHEY_SIMPLEX, scale, (255, 255, 255), 1, cv2.LINE_AA)
 
-
 def draw_line(image, text, x, y, width):
     scale = text_scale(text, width, 0.58)
     cv2.putText(image, text, (x, y), cv2.FONT_HERSHEY_SIMPLEX, scale, PANEL_TEXT, 1, cv2.LINE_AA)
-
 
 def create_canvas(original):
     photo_height, photo_width = original.shape[:2]
@@ -312,7 +290,6 @@ def create_canvas(original):
     canvas = np.full((photo_height + panel_height, photo_width, 3), PANEL_BACKGROUND, dtype=np.uint8)
     canvas[:photo_height, :photo_width] = original
     return (canvas, photo_height)
-
 
 def information_lines(result):
     diagnostics = result.get('diagnostics') or {}
@@ -377,8 +354,6 @@ def information_lines(result):
     ]
     return (left, right)
 
-
-# Ierobežojošo taisnstūru un informācijas paneļa attēlošana
 def draw_boxes(canvas, photo_height, result):
     diagnostics = result.get('diagnostics') or {}
     vehicle = diagnostics.get('vehicle') or {}
@@ -410,7 +385,6 @@ def draw_boxes(canvas, photo_height, result):
         )
         draw_object_label(canvas, label, x1, min(y2 + 27, photo_height - 6), PLATE_LABEL_COLOR)
 
-
 def draw_information(canvas, photo_height, result):
     left, right = information_lines(result)
     width = canvas.shape[1]
@@ -425,7 +399,6 @@ def draw_information(canvas, photo_height, result):
         draw_line(canvas, line, left_x, y_start + index * line_step, column_width)
     for index, line in enumerate(right):
         draw_line(canvas, line, right_x, y_start + index * line_step, column_width)
-
 
 def create_visualization(image, result, output_file):
     canvas, photo_height = create_canvas(image)

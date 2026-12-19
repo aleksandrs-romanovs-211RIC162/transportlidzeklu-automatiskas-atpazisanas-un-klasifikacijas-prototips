@@ -5,9 +5,7 @@ import math
 import cv2
 import numpy as np
 
-
 def clip_bbox(bbox, width, height):
-    """Ierobežo koordinātas attēla robežās."""
     if bbox is None or len(bbox) != 4:
         return None
 
@@ -23,9 +21,7 @@ def clip_bbox(bbox, width, height):
 
     return [x1, y1, x2, y2]
 
-
 def crop_by_bbox(image, bbox):
-    """Izgriež attēla daļu pēc dotajām koordinātām."""
     height, width = image.shape[:2]
     clipped = clip_bbox(bbox, width, height)
 
@@ -35,9 +31,7 @@ def crop_by_bbox(image, bbox):
     x1, y1, x2, y2 = clipped
     return image[y1:y2, x1:x2].copy(), clipped
 
-
 def bbox_xywh(bbox):
-    """Pārveido bbox formātu no x1,y1,x2,y2 uz x,y,width,height."""
     if bbox is None:
         return None
 
@@ -50,9 +44,7 @@ def bbox_xywh(bbox):
         "height": y2 - y1,
     }
 
-
 def calculate_quality_metrics(image):
-    """Aprēķina attēla spilgtuma, kontrasta un asuma rādītājus."""
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 
     return {
@@ -63,9 +55,7 @@ def calculate_quality_metrics(image):
         ),
     }
 
-
 def normalize_line_angle(angle):
-    """Pārnes līnijas leņķi diapazonā no -90 līdz 90 grādiem."""
     while angle <= -90:
         angle += 180
 
@@ -76,13 +66,11 @@ def normalize_line_angle(angle):
 
 
 def estimate_plate_tilt(plate_crop):
-    """Novērtē numura zīmes slīpumu pēc noteikto līniju leņķu mediānas."""
     if plate_crop is None or plate_crop.size == 0:
         return None, 0
 
     gray = cv2.cvtColor(plate_crop, cv2.COLOR_BGR2GRAY)
 
-    # Numura zīmes attēls tiek palielināts, ja tā platums ir mazāks par 80 pikseļiem.
     if gray.shape[1] < 80:
         scale = 80 / gray.shape[1]
         gray = cv2.resize(
@@ -139,9 +127,7 @@ def estimate_plate_tilt(plate_crop):
         len(horizontal_angles),
     )
 
-
 def bbox_size(bbox):
-    """Atgriež bbox platumu, augstumu un laukumu."""
     x1, y1, x2, y2 = bbox
 
     width = x2 - x1
@@ -149,9 +135,7 @@ def bbox_size(bbox):
 
     return width, height, width * height
 
-
 def calculate_geometry(image, vehicle_bbox, plate_bbox):
-    """Aprēķina transportlīdzekļa un numura zīmes ģeometriskos rādītājus."""
     image_height, image_width = image.shape[:2]
     image_area = image_width * image_height
 
@@ -179,9 +163,7 @@ def calculate_geometry(image, vehicle_bbox, plate_bbox):
         ),
     }
 
-
 def calculate_plate_position(vehicle_bbox, plate_bbox):
-    """Nosaka numura zīmes pozīciju transportlīdzekļa ierobežojošā taisnstūra deviņās zonās."""
     vx1, vy1, vx2, vy2 = vehicle_bbox
     px1, py1, px2, py2 = plate_bbox
 
@@ -207,9 +189,7 @@ def calculate_plate_position(vehicle_bbox, plate_bbox):
 
     return f"{vertical}_{horizontal}"
 
-
 def analyze_image(image, core_result):
-    """Apvieno attēla kvalitātes un ģeometrijas diagnostiku."""
     start = perf_counter()
 
     result = {
@@ -230,7 +210,6 @@ def analyze_image(image, core_result):
     }
 
     try:
-        # Visam attēlam tiek aprēķināti spilgtuma, kontrasta un asuma rādītāji.
         result["image_quality"] = calculate_quality_metrics(image)
 
         vehicle = core_result.get("vehicle") or {}
@@ -286,7 +265,6 @@ def analyze_image(image, core_result):
             plate_bbox,
         )
 
-        # Numura izgriezumam tiek aprēķināti atsevišķi kvalitātes rādītāji.
         plate_crop, _ = crop_by_bbox(image, plate_bbox)
 
         if plate_crop is None:

@@ -98,17 +98,13 @@ CSV_FIELDS = [
     "visualization_file",
 ]
 
+
 def prepare_directories():
-    directories = [
-        RESULTS_DIR,
-        PLATES_DIR,
-        JSON_DIR,
-        VISUALIZATIONS_DIR,
-        LOGS_DIR,
-    ]
+    directories = [RESULTS_DIR, PLATES_DIR, JSON_DIR, VISUALIZATIONS_DIR, LOGS_DIR]
 
     for directory in directories:
         directory.mkdir(parents=True, exist_ok=True)
+
 
 def empty_image_diagnostics():
     return {
@@ -128,6 +124,7 @@ def empty_image_diagnostics():
         "diagnostics_time": 0.0,
     }
 
+
 def empty_semantic_result():
     return {
         "status": "not_available",
@@ -139,6 +136,7 @@ def empty_semantic_result():
         "plate_visibility": None,
         "semantic_time": 0.0,
     }
+
 
 def save_json_result(result):
     output_file = JSON_DIR / f'{result["sample_id"]}_result.json'
@@ -153,9 +151,11 @@ def save_json_result(result):
     temp_file.replace(output_file)
     return str(output_file)
 
+
 def get_label(semantic_result, field_name):
     field = semantic_result.get(field_name) or {}
     return field.get("label", "")
+
 
 def flatten_result(result):
     vehicle = result.get("vehicle") or {}
@@ -229,6 +229,7 @@ def flatten_result(result):
         "visualization_file": result.get("visualization_file", ""),
     }
 
+
 def save_csv(results):
     with CSV_FILE.open("w", newline="", encoding="utf-8-sig") as file:
         writer = csv.DictWriter(file, fieldnames=CSV_FIELDS)
@@ -236,6 +237,7 @@ def save_csv(results):
 
         for result in results:
             writer.writerow(flatten_result(result))
+
 
 def numeric_times(results, field_name):
     values = []
@@ -248,6 +250,7 @@ def numeric_times(results, field_name):
             values.append(float(value))
 
     return values
+
 
 def build_summary(results, initialization):
     total = len(results)
@@ -359,17 +362,12 @@ def build_summary(results, initialization):
         "Programma apstrādā visus norādītā ievades faila ierakstus.",
         "RAW OCR teksts tiek saglabāts atsevišķi no normalizētā rezultāta.",
         "Semantiskie lauki ir modeļa novērtējumi, nevis izmērīta precizitāte.",
-        (
-            "Diagnostic reliability ir integrēts diagnostikas rādītājs, "
-            "nevis pareizības varbūtība."
-        ),
-        (
-            "development_v1 sliekšņus neatļauts pielāgot pēc neatkarīgās "
-            "testa kopas rezultātiem."
-        ),
+        "Diagnostic reliability ir integrēts diagnostikas rādītājs, nevis pareizības varbūtība.",
+        "development_v1 sliekšņus neatļauts pielāgot pēc neatkarīgās testa kopas rezultātiem.",
     ])
 
     return "\n".join(lines)
+
 
 def print_record_result(result):
     vehicle = result.get("vehicle") or {}
@@ -407,6 +405,7 @@ def print_record_result(result):
         f'{timing.get("extended_processing_time", 0.0):.3f} s'
     )
     print(f'Pilnais ieraksta laiks: {result.get("total_record_time", 0.0):.3f} s')
+
 
 def main():
     prepare_directories()
@@ -536,6 +535,7 @@ def main():
     print(f"CSV: {CSV_FILE}")
     print(f"Kopsavilkums: {SUMMARY_FILE}")
     print(f"Rezultāti: {RESULTS_DIR}")
+
 
 if __name__ == "__main__":
     main()

@@ -92,7 +92,7 @@ python -m py_compile main.py core_pipeline.py image_analysis.py semantic_analysi
 
 Ja visas nepieciešamās bibliotēkas ir instalētas, moduļu importēšanu var pārbaudīt atsevišķi:
 ```bash
-"python -c "import main; print('Moduļu imports: OK')"
+"python -c "import main; print('Moduļu imports: OK')""
 ```
 
 Sintakses un importēšanas pārbaude negarantē modeļu pilnvērtīgu darbību vai atpazīšanas kvalitāti. Lai programma darbotos pilnvērtīgi, ir nepieciešama saderīga Python vide, atbilstoši modeļi un ieejas dati. Lietotņu saraksts failā environment_final.txt dokumentē eksperimenta veikšanas vidi, taču nenodrošina tieši tādas pašas vides automātisku instalēšanu citā datorā.

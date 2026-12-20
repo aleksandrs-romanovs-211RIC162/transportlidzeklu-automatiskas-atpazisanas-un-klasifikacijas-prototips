@@ -56,7 +56,7 @@ Testa kopā bija iekļauti:
 2. Autobusi (bus) = 40
 3. Kravas transportlīdzekļi (truck) = 40
 
-Kopā = 120
+Kopā = 120 attēli
 
 1. Transportlīdzekļu klasifikācijas precizitāte =85,83 %
 2. Numura teksta pilnīga sakritība = 94,17 %

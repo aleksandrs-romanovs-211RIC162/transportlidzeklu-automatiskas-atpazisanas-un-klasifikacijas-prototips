@@ -1,3 +1,5 @@
+##Transportlīdzekļu automātiskās atpazīšanas un klasifikācijas sistēmas prototips
+
 ## Studiju informācija
 
 **Rīgas Tehniskā universitāte (RTU)**
@@ -8,7 +10,9 @@
 
 **Studiju nozare:** Telemātika un transporta elektroniskās sistēmas
 
-2. kursa studenta Aleksandrs Romanovs stud. apl. Nr. 211RIC162
+**Darba autors:** 2. kursa students Aleksandrs Romanovs stud. apl. Nr. 211RIC162
+
+**Zinātniskais vadītājs:** Dr. sc. ing., vadošais pētnieks Aleksandrs Ipatovs
 
 Maģistra darba tēma: Atvērtas transportlīdzekļu automātiskās atpazīšanas un klasifikācijas sistēmas prototipa izstrāde robežkontroles un muitas kontroles nodrošināšanai
 
@@ -31,7 +35,7 @@ Izstrādāt modulāru, uz pieejamiem programmatūras komponentiem balstītu prot
 - apstrādes rezultātu un izpildes laika saglabāšanu.
 
 
-## Izmantoto modeļu avoti un programmatūras komponenti
+## Izmantoto modeļu avoti un programmatūras bibliotēkas komponenti
 1. [Ultralytics YOLO26n](https://docs.ultralytics.com/models/yolo26/) - transportlīdzekļu noteikšanai un klasifikācijai.
 2. [yolo-v9-s-608-license-plate-end2end](https://github.com/ankandrew/open-image-models#plate-detection) - reģistrācijas numura zīmju noteikšanai.
 3. [FastPlateOCR (cct-s-v2-global-model)](https://ankandrew.github.io/fast-plate-ocr/latest/inference/model_zoo/) - reģistrācijas numuru teksta atpazīšanai (OCR teksta iegūšana).
@@ -40,14 +44,18 @@ Izstrādāt modulāru, uz pieejamiem programmatūras komponentiem balstītu prot
 6. [NumPy](https://numpy.org/) — skaitlisko datu apstrādei.
 
 
-## Programmas moduļi
-1. main.py - kopējās apstrādes secības vadība, rezultātu apkopošana un saglabāšana
+## Programmas faili
+ 1. main.py - programmas galvenā izpildes secība un rezultātu saglabāšana
 2. core_pipeline.py - attēlu nolasīšana, transportlīdzekļu un numura zīmju noteikšana, OCR, normalizācija un validācija
 3. image_analysis.py - attēla kvalitātes, objektu ģeometrijas un numura zīmes slīpuma analīze
-4. semantic_analysis.py -laikapstākļu, apgaismojuma, transportlīdzekļa skata un numura zīmes redzamības novērtēšana
-5. result_analysis.py -diagnostisko rādītāju aprēķināšana, rezultātu apvienošana un vizualizācija
+4. semantic_analysis.py - laikapstākļu, apgaismojuma, transportlīdzekļa skata un numura zīmes redzamības novērtēšana
+5. result_analysis.py - diagnostisko rādītāju aprēķināšana, rezultātu apvienošana un vizualizācija
 6. evaluation.py - eksperimentālo prognožu salīdzināšana ar atsevišķi saglabātiem etalondatiem
 
+Projekta galvenā programma ir main.py.
+Pārējos Python moduļos ir realizēta transportlīdzekļu un numura zīmju atpazīšana, attēlu diagnostika, semantiskā analīze, rezultātu apstrāde un eksperimentālā novērtēšana.
+Eksperimentā izmantoto Python bibliotēku versijas norādītas failā environment_final.txt.
+Pilnai programmas izpildei nepieciešami atbilstošie modeļi, ievades attēli un Excel datu fails. Atkārtota izpilde var pārrakstīt saglabātos rezultātus, tādēļ pārbaudes ieteicams veikt atsevišķā darba kopijā.
 
 ## Eksperimentālie rezultāti
 Prototipa galīgais eksperimentālais tests veikts 2026. gada 7. novembrī, izmantojot 120 attēlus.
@@ -64,8 +72,30 @@ Kopā = 120 attēli
 4. Transportlīdzekļa un numura kopējā pareizība = 80,83 %
 5. Vidējais viena attēla apstrādes laiks = 3,20 s
 
-Projekta galvenā programma ir main.py.
-Pārējos Python moduļos ir realizēta transportlīdzekļu un numura zīmju atpazīšana, attēlu diagnostika, semantiskā analīze, rezultātu apstrāde un eksperimentālā novērtēšana.
-Eksperimentā izmantoto Python bibliotēku versijas norādītas failā environment_final.txt.
-Pilnai programmas izpildei nepieciešami atbilstošie modeļi, ievades attēli un Excel datu fails. Atkārtota izpilde var pārrakstīt saglabātos rezultātus, tādēļ pārbaudes ieteicams veikt atsevišķā darba kopijā.
- 
+Šie rezultāti raksturo konkrēto testēšanas kopu un izmantoto konfigurāciju. Modeļu norādītā pārliecības vērtība (confidence) nav pielīdzināma eksperimentā noteiktajai precizitātei. Diagnostiskais uzticamības rādītājs savukārt nav pareizas atpazīšanas varbūtība.
+
+Etalondati ir saglabāti failā experiment/ground_truth_final_test.xlsx, programmas prognozes un izvērtēšanas rezultāti atrodas logs/ un results/evaluation/.
+
+## Attēlu avoti un pateicība
+Eksperimentālajai pārbaudei izmantotās transportlīdzekļu fotoattēlas iegūtas no [Platesmania](https://platesmania.com).
+Pirms materiālu publiskošanas tika saņemta vietnes pārstāvja atbilde, kurā uzsvērta prasība norādīt saites uz Platesmania resursu.
+
+Informācija par katru no 120 attēliem ir saglabāta failā [dataset_manifest_final_test.xlsx](https://github.com/aleksandrs-romanovs-211RIC162/transportlidzeklu-automatiskas-atpazisanas-un-klasifikacijas-prototips/blob/main/experiment/dataset_manifest_final_test.xlsx). Tur ir norādīts attēla identifikators, fotoattēla izcelsmes lapas adrese, saite uz attēlu, saite uz autora profilu un citi dati par izcelsmi. Ar šo reģistru var pārbaudīt izmantoto fotoattēlu avotus.
+Darba autors pateicas vietnei “Platesmania” un fotoattēlu autoriem par iespēju izmantot attēlus akadēmiskajā pētījumā.
+Autortiesības uz fotogrāfijām pieder to tiesību īpašniekiem. Atsauces norādīšana nenozīmē, ka attēliem vai to atvasinājumiem tiek piešķirta licence brīvai izmantošanai. Pamatnosacījumi attiecas arī uz izgrieztiem numura zīmju fragmentiem un attēliem ar programmas anotācijām.
+
+## Koda pārbaude
+Repozitorija saknes direktorijā Python failu sintaksi var pārbaudīt ar komandu:
+python -m py_compile main.py core_pipeline.py image_analysis.py semantic_analysis.py result_analysis.py evaluation.py 
+
+Ja visas nepieciešamās bibliotēkas ir instalētas, moduļu importēšanu var pārbaudīt atsevišķi:
+python -c "import main; print('Moduļu imports: OK')"
+
+Sintakses un importēšanas pārbaude negarantē modeļu pilnvērtīgu darbību vai atpazīšanas kvalitāti. Lai programma darbotos pilnvērtīgi, ir nepieciešama saderīga Python vide, atbilstoši modeļi un ieejas dati. Lietotņu saraksts failā environment_final.txt dokumentē eksperimenta veikšanas vidi, taču nenodrošina tieši tādas pašas vides automātisku instalēšanu citā datorā.
+
+**Svarīgi**: main.py izmanto iepriekš noteiktus galīgā eksperimenta izvades ceļus. Palaižot python main.py, var tikt pārrakstīti faili mapēs logs/ un results/final_test/. Atkārtotu eksperimentu ieteicams veikt atsevišķā projekta kopijā, saglabājot sākotnējos rezultātus.
+
+## Licences un izmantošanas nosacījumi
+Prototipā ir apvienoti vairāku izstrādātāju risinājumi, tāpēc to izmantošanas nosacījumi atšķiras. Ultralytics YOLO26 tiek izplatīts saskaņā ar AGPL-3.0 licences nosacījumiem vai atsevišķām komerciālām licencēm. Open Image Models un FastPlateOCR bibliotēku kodam ir norādīta MIT licence, bet izmantotajai Google SigLIP modeļu kartei — Apache-2.0 licence. Tiesības izmantot un izplatīt konkrētu modeļu svara koeficientus ir jāizvērtē saskaņā ar to izstrādātāju noteikumiem.
+Licences izvēle programmas kodam, ko izstrādājis autors, pirms repozitorija publicēšanas vēl ir jānosaka atsevišķi. Neviena koda licence automātiski neattiecas uz trešo personu fotoattēliem, modeļu svariem vai citiem ārējiem materiāliem.
+Prototips ir paredzēts akadēmiskajiem pētījumiem un eksperimentālajiem testiem, nevis reālai robežkontroles vai muitas kontroles procesu automatizācijai bez turpmākas pārbaudes un pilnveidošanas.

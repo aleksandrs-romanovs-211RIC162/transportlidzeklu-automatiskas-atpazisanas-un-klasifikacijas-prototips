@@ -55,6 +55,7 @@ Testa kopā bija iekļauti:
 1. Vieglie automobiļi (car) = 40
 2. Autobusi (bus) = 40
 3. Kravas transportlīdzekļi (truck) = 40
+
 Kopā = 120
 
 1. Transportlīdzekļu klasifikācijas precizitāte =85,83 %

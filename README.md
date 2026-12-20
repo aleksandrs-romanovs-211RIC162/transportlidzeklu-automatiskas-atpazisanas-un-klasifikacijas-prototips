@@ -82,7 +82,7 @@ Pirms materiālu publiskošanas tika saņemta vietnes pārstāvja atbilde, kurā
 
 Informācija par katru no 120 attēliem ir saglabāta failā [dataset_manifest_final_test.xlsx](https://github.com/aleksandrs-romanovs-211RIC162/transportlidzeklu-automatiskas-atpazisanas-un-klasifikacijas-prototips/blob/main/experiment/dataset_manifest_final_test.xlsx). Tur ir norādīts attēla identifikators, fotoattēla izcelsmes lapas adrese, saite uz attēlu, saite uz autora profilu un citi dati par izcelsmi. Ar šo reģistru var pārbaudīt izmantoto fotoattēlu avotus.
 Darba autors pateicas vietnei “Platesmania” un fotoattēlu autoriem par iespēju izmantot attēlus akadēmiskajā pētījumā.
-Autortiesības uz fotogrāfijām pieder to tiesību īpašniekiem. Atsauces norādīšana nenozīmē, ka attēliem vai to atvasinājumiem tiek piešķirta licence brīvai izmantošanai. Pamatnosacījumi attiecas arī uz izgrieztiem numura zīmju fragmentiem un attēliem ar programmas anotācijām.
+Autortiesības uz fotoattēlām pieder to tiesību īpašniekiem. Atsauces norādīšana nenozīmē, ka attēliem vai to atvasinājumiem tiek piešķirta licence brīvai izmantošanai. Pamatnosacījumi attiecas arī uz izgrieztiem numura zīmju fragmentiem un attēliem ar programmas anotācijām.
 
 ## Koda pārbaude
 Repozitorija saknes direktorijā Python failu sintaksi var pārbaudīt ar komandu:

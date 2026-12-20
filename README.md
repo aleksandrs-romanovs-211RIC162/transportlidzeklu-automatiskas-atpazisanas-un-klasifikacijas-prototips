@@ -35,7 +35,7 @@ Izstrādāt modulāru, uz pieejamiem programmatūras komponentiem balstītu prot
 - apstrādes rezultātu un izpildes laika saglabāšanu.
 
 
-## Izmantoto modeļu avoti un programmatūras bibliotēkas komponenti
+## Izmantotie modeļi un programmatūras bibliotēkas
 1. [Ultralytics YOLO26n](https://docs.ultralytics.com/models/yolo26/) - transportlīdzekļu noteikšanai un klasifikācijai.
 2. [yolo-v9-s-608-license-plate-end2end](https://github.com/ankandrew/open-image-models#plate-detection) - reģistrācijas numura zīmju noteikšanai.
 3. [FastPlateOCR (cct-s-v2-global-model)](https://ankandrew.github.io/fast-plate-ocr/latest/inference/model_zoo/) - reģistrācijas numuru teksta atpazīšanai (OCR teksta iegūšana).

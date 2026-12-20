@@ -100,6 +100,13 @@ Sintakses un importēšanas pārbaude negarantē modeļu pilnvērtīgu darbību 
 **Svarīgi**: main.py izmanto iepriekš noteiktus galīgā eksperimenta izvades ceļus. Palaižot python main.py, var tikt pārrakstīti faili mapēs logs/ un results/final_test/. Atkārtotu eksperimentu ieteicams veikt atsevišķā projekta kopijā, saglabājot sākotnējos rezultātus.
 
 ## Licences un izmantošanas nosacījumi
-Prototipā ir apvienoti vairāku izstrādātāju risinājumi, tāpēc to izmantošanas nosacījumi atšķiras. Ultralytics YOLO26 tiek izplatīts saskaņā ar AGPL-3.0 licences nosacījumiem vai atsevišķām komerciālām licencēm. Open Image Models un FastPlateOCR bibliotēku kodam ir norādīta MIT licence, bet izmantotajai Google SigLIP modeļu kartei Apache-2.0 licence. Tiesības izmantot un izplatīt konkrētu modeļu svara koeficientus ir jāizvērtē saskaņā ar to izstrādātāju noteikumiem.
-Licences izvēle programmas kodam, ko izstrādājis autors, pirms repozitorija publicēšanas vēl ir jānosaka atsevišķi. Neviena koda licence automātiski neattiecas uz trešo personu fotoattēliem, modeļu svariem vai citiem ārējiem materiāliem.
-Prototips ir paredzēts akadēmiskajiem pētījumiem un eksperimentālajiem testiem, nevis reālai robežkontroles vai muitas kontroles procesu automatizācijai bez turpmākas pārbaudes un pilnveidošanas.
+
+Autora izstrādātais prototipa programmas pirmkods tiek izplatīts saskaņā ar GNU Affero General Public License v3.0 (AGPL-3.0). Pilns licences teksts ir pieejams failā LICENSE.
+
+Programmatūrā tiek izmantotas trešo personu bibliotēkas un iepriekš apmācīti modeļi, kuriem ir atsevišķi licences un izmantošanas nosacījumi. Ultralytics YOLO26 ir pieejams saskaņā ar AGPL-3.0 vai atsevišķu komerciālu licenci. Pārējo komponentu izmantošanas nosacījumi jāievēro atbilstoši to izstrādātāju dokumentācijai.
+
+Programmas pirmkoda licence neattiecas uz trešo personu fotogrāfijām, modeļu svaru failiem un citiem materiāliem, kuru autortiesības pieder to attiecīgajiem īpašniekiem.
+
+Prototips ir izstrādāts Rīgas Tehniskās universitātes maģistra darba praktiskās daļas ietvaros akadēmiskai izpētei un eksperimentālai pārbaudei. Tas nav paredzēts izmantošanai reālā robežkontroles vai muitas kontroles procesā bez papildu pārbaudēm un pilnveidošanas.
+
+Publiskajā repozitorijā ir pieejams programmas pirmkods, programmatūras vides apraksts un eksperimentā izmantoto attēlu avotu reģistrs. Sākotnējās fotogrāfijas, etalona dati un detalizētie apstrādes rezultāti netiek izplatīti šajā publiskajā versijā. Tādēļ pilnai eksperimenta atkārtošanai nepieciešami atbilstoši ievades dati un modeļu faili.

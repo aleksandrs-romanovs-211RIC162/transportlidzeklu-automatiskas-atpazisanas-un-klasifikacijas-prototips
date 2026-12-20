@@ -86,10 +86,11 @@ Autortiesības uz fotogrāfijām pieder to tiesību īpašniekiem. Atsauces nor�
 
 ## Koda pārbaude
 Repozitorija saknes direktorijā Python failu sintaksi var pārbaudīt ar komandu:
-python -m py_compile main.py core_pipeline.py image_analysis.py semantic_analysis.py result_analysis.py evaluation.py 
+"python -m py_compile main.py core_pipeline.py image_analysis.py semantic_analysis.py result_analysis.py evaluation.py" 
+
 
 Ja visas nepieciešamās bibliotēkas ir instalētas, moduļu importēšanu var pārbaudīt atsevišķi:
-python -c "import main; print('Moduļu imports: OK')"
+"python -c "import main; print('Moduļu imports: OK')"
 
 Sintakses un importēšanas pārbaude negarantē modeļu pilnvērtīgu darbību vai atpazīšanas kvalitāti. Lai programma darbotos pilnvērtīgi, ir nepieciešama saderīga Python vide, atbilstoši modeļi un ieejas dati. Lietotņu saraksts failā environment_final.txt dokumentē eksperimenta veikšanas vidi, taču nenodrošina tieši tādas pašas vides automātisku instalēšanu citā datorā.
 

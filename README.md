@@ -1,4 +1,4 @@
-##Transportlīdzekļu automātiskās atpazīšanas un klasifikācijas sistēmas prototips
+## Transportlīdzekļu automātiskās atpazīšanas un klasifikācijas sistēmas prototips
 
 ## Studiju informācija
 
